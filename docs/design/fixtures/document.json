@@ -1,0 +1,332 @@
+{
+  "note": "Invented sample document of the prototype. kind h is a heading, p a numbered paragraph. sentences are 0-based.",
+  "name": "Cold store maintenance agreement",
+  "source": "pdf",
+  "pages": 4,
+  "characters": 3612,
+  "blocks": [
+    {
+      "kind": "h",
+      "page": 1,
+      "text": "Parties and term"
+    },
+    {
+      "kind": "p",
+      "page": 1,
+      "number": 1,
+      "section": "Parties and term",
+      "text": "This agreement is made between Northmoor Refrigeration Services (the contractor) and Pell Street Bakery Supplies (the customer) for the maintenance of the refrigeration units listed in Schedule A.",
+      "sentences": [
+        "This agreement is made between Northmoor Refrigeration Services (the contractor) and Pell Street Bakery Supplies (the customer) for the maintenance of the refrigeration units listed in Schedule A."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 1,
+      "number": 2,
+      "section": "Parties and term",
+      "text": "The agreement starts on 1 February 2027 and runs for 24 months. It then continues from month to month until either party ends it.",
+      "sentences": [
+        "The agreement starts on 1 February 2027 and runs for 24 months.",
+        "It then continues from month to month until either party ends it."
+      ]
+    },
+    {
+      "kind": "h",
+      "page": 1,
+      "text": "Planned maintenance"
+    },
+    {
+      "kind": "p",
+      "page": 1,
+      "number": 3,
+      "section": "Planned maintenance",
+      "text": "The contractor will service each unit at the interval shown in Schedule A. Visits take place on weekdays between 06:00 and 14:00 unless both parties agree another time in writing.",
+      "sentences": [
+        "The contractor will service each unit at the interval shown in Schedule A.",
+        "Visits take place on weekdays between 06:00 and 14:00 unless both parties agree another time in writing."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 1,
+      "number": 4,
+      "section": "Planned maintenance",
+      "text": "Before each visit the contractor will give the customer at least five working days’ notice and name the engineer who will attend.",
+      "sentences": [
+        "Before each visit the contractor will give the customer at least five working days’ notice and name the engineer who will attend."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 1,
+      "number": 5,
+      "section": "Planned maintenance",
+      "text": "Each visit covers compressor oil, door seals, condenser cleaning, refrigerant pressure and a calibrated temperature check. A written report is sent within three working days.",
+      "sentences": [
+        "Each visit covers compressor oil, door seals, condenser cleaning, refrigerant pressure and a calibrated temperature check.",
+        "A written report is sent within three working days."
+      ]
+    },
+    {
+      "kind": "h",
+      "page": 2,
+      "text": "Emergency call-outs"
+    },
+    {
+      "kind": "p",
+      "page": 2,
+      "number": 6,
+      "section": "Emergency call-outs",
+      "text": "If a unit rises above its alarm temperature, the customer may request an emergency call-out at any hour by telephone.",
+      "sentences": [
+        "If a unit rises above its alarm temperature, the customer may request an emergency call-out at any hour by telephone."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 2,
+      "number": 7,
+      "section": "Emergency call-outs",
+      "text": "The contractor will arrive within four hours for a freezer and within eight hours for a chiller, measured from the time of the call.",
+      "sentences": [
+        "The contractor will arrive within four hours for a freezer and within eight hours for a chiller, measured from the time of the call."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 2,
+      "number": 8,
+      "section": "Emergency call-outs",
+      "text": "An emergency call-out costs $185, which includes the first hour on site. Further time is charged at $92 an hour, in half-hour steps.",
+      "sentences": [
+        "An emergency call-out costs $185, which includes the first hour on site.",
+        "Further time is charged at $92 an hour, in half-hour steps."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 2,
+      "number": 9,
+      "section": "Emergency call-outs",
+      "text": "No call-out charge applies when the fault is in a part the contractor fitted within the previous 90 days.",
+      "sentences": [
+        "No call-out charge applies when the fault is in a part the contractor fitted within the previous 90 days."
+      ]
+    },
+    {
+      "kind": "h",
+      "page": 2,
+      "text": "Fees and payment"
+    },
+    {
+      "kind": "p",
+      "page": 2,
+      "number": 10,
+      "section": "Fees and payment",
+      "text": "The annual fee for all units is $8,340, as itemised in Schedule A. The contractor invoices it in four equal parts at the start of each quarter.",
+      "sentences": [
+        "The annual fee for all units is $8,340, as itemised in Schedule A.",
+        "The contractor invoices it in four equal parts at the start of each quarter."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 2,
+      "number": 11,
+      "section": "Fees and payment",
+      "text": "Invoices are due within 30 days of the invoice date. A late payment carries interest at 1.5% a month on the overdue amount.",
+      "sentences": [
+        "Invoices are due within 30 days of the invoice date.",
+        "A late payment carries interest at 1.5% a month on the overdue amount."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 2,
+      "number": 12,
+      "section": "Fees and payment",
+      "text": "Parts are charged at cost plus 12%. The contractor must obtain written approval before fitting any part that costs more than $250.",
+      "sentences": [
+        "Parts are charged at cost plus 12%.",
+        "The contractor must obtain written approval before fitting any part that costs more than $250."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 2,
+      "number": 13,
+      "section": "Fees and payment",
+      "text": "Fees may rise once a year, on 1 February, by no more than 4%. The contractor must tell the customer at least 60 days beforehand.",
+      "sentences": [
+        "Fees may rise once a year, on 1 February, by no more than 4%.",
+        "The contractor must tell the customer at least 60 days beforehand."
+      ]
+    },
+    {
+      "kind": "h",
+      "page": 3,
+      "text": "Responsibilities"
+    },
+    {
+      "kind": "p",
+      "page": 3,
+      "number": 14,
+      "section": "Responsibilities",
+      "text": "The customer will keep the area around each unit clear, provide safe access and tell the contractor about any fault within 24 hours of noticing it.",
+      "sentences": [
+        "The customer will keep the area around each unit clear, provide safe access and tell the contractor about any fault within 24 hours of noticing it."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 3,
+      "number": 15,
+      "section": "Responsibilities",
+      "text": "The contractor is responsible for stock lost because of its own faulty work, up to $20,000 for each event. It is not responsible for stock lost during a power cut.",
+      "sentences": [
+        "The contractor is responsible for stock lost because of its own faulty work, up to $20,000 for each event.",
+        "It is not responsible for stock lost during a power cut."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 3,
+      "number": 16,
+      "section": "Responsibilities",
+      "text": "The customer will keep temperature logs for 12 months and show them to the contractor on request.",
+      "sentences": [
+        "The customer will keep temperature logs for 12 months and show them to the contractor on request."
+      ]
+    },
+    {
+      "kind": "h",
+      "page": 3,
+      "text": "Ending the agreement"
+    },
+    {
+      "kind": "p",
+      "page": 3,
+      "number": 17,
+      "section": "Ending the agreement",
+      "text": "Either party may end the agreement by giving 90 days’ written notice. Notice given during the first 12 months takes effect only at the end of those 12 months.",
+      "sentences": [
+        "Either party may end the agreement by giving 90 days’ written notice.",
+        "Notice given during the first 12 months takes effect only at the end of those 12 months."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 3,
+      "number": 18,
+      "section": "Ending the agreement",
+      "text": "The customer may end the agreement at once if the contractor misses two planned visits in a row, or arrives late for an emergency call-out.",
+      "sentences": [
+        "The customer may end the agreement at once if the contractor misses two planned visits in a row, or arrives late for an emergency call-out."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 3,
+      "number": 19,
+      "section": "Ending the agreement",
+      "text": "If the customer ends the agreement early for any other reason, fees already invoiced for the current quarter are not refunded.",
+      "sentences": [
+        "If the customer ends the agreement early for any other reason, fees already invoiced for the current quarter are not refunded."
+      ]
+    },
+    {
+      "kind": "h",
+      "page": 4,
+      "text": "Schedule A, units covered"
+    },
+    {
+      "kind": "p",
+      "page": 4,
+      "number": 20,
+      "section": "Schedule A, units covered",
+      "text": "Unit F-01, walk-in freezer, loading bay. Alarm temperature −15 °C. Serviced every 3 months, first visit 8 February 2027. Annual fee $1,940.",
+      "sentences": [
+        "Unit F-01, walk-in freezer, loading bay.",
+        "Alarm temperature −15 °C.",
+        "Serviced every 3 months, first visit 8 February 2027.",
+        "Annual fee $1,940."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 4,
+      "number": 21,
+      "section": "Schedule A, units covered",
+      "text": "Unit F-02, walk-in freezer, main store. Alarm temperature −15 °C. Serviced every 3 months, first visit 8 February 2027. Annual fee $1,940.",
+      "sentences": [
+        "Unit F-02, walk-in freezer, main store.",
+        "Alarm temperature −15 °C.",
+        "Serviced every 3 months, first visit 8 February 2027.",
+        "Annual fee $1,940."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 4,
+      "number": 22,
+      "section": "Schedule A, units covered",
+      "text": "Unit C-01, walk-in chiller, main store. Alarm temperature 7 °C. Serviced every 6 months, first visit 15 February 2027. Annual fee $1,180.",
+      "sentences": [
+        "Unit C-01, walk-in chiller, main store.",
+        "Alarm temperature 7 °C.",
+        "Serviced every 6 months, first visit 15 February 2027.",
+        "Annual fee $1,180."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 4,
+      "number": 23,
+      "section": "Schedule A, units covered",
+      "text": "Unit C-02, walk-in chiller, dispatch. Alarm temperature 7 °C. Serviced every 6 months, first visit 15 February 2027. Annual fee $1,180.",
+      "sentences": [
+        "Unit C-02, walk-in chiller, dispatch.",
+        "Alarm temperature 7 °C.",
+        "Serviced every 6 months, first visit 15 February 2027.",
+        "Annual fee $1,180."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 4,
+      "number": 24,
+      "section": "Schedule A, units covered",
+      "text": "Unit B-01, blast chiller, bakery floor. Alarm temperature 5 °C. Serviced every 4 months, first visit 22 February 2027. Annual fee $1,460.",
+      "sentences": [
+        "Unit B-01, blast chiller, bakery floor.",
+        "Alarm temperature 5 °C.",
+        "Serviced every 4 months, first visit 22 February 2027.",
+        "Annual fee $1,460."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 4,
+      "number": 25,
+      "section": "Schedule A, units covered",
+      "text": "Unit D-01, display chiller, shop counter. Alarm temperature 7 °C. Serviced every 12 months, first visit to be agreed. Annual fee $640.",
+      "sentences": [
+        "Unit D-01, display chiller, shop counter.",
+        "Alarm temperature 7 °C.",
+        "Serviced every 12 months, first visit to be agreed.",
+        "Annual fee $640."
+      ]
+    },
+    {
+      "kind": "p",
+      "page": 4,
+      "number": 26,
+      "section": "Schedule A, units covered",
+      "text": "An alarm temperature in this schedule may be changed only by written agreement of both parties.",
+      "sentences": [
+        "An alarm temperature in this schedule may be changed only by written agreement of both parties."
+      ]
+    }
+  ]
+}

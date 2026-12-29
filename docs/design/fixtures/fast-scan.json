@@ -1,0 +1,527 @@
+{
+  "note": "Output of the prototype engine on document.json. big is the short figure; empty means no figure was found. hits are in rank order.",
+  "cases": [
+    {
+      "question": "What does an emergency call-out cost?",
+      "terms": [
+        "emergency",
+        "callout",
+        "cost"
+      ],
+      "hits": [
+        {
+          "paragraph": 8,
+          "score": 6.599,
+          "cover": 1
+        },
+        {
+          "paragraph": 9,
+          "score": 6.392,
+          "cover": 1
+        },
+        {
+          "paragraph": 6,
+          "score": 4.779,
+          "cover": 0.667
+        },
+        {
+          "paragraph": 18,
+          "score": 3.539,
+          "cover": 0.667
+        }
+      ],
+      "status": "done",
+      "big": "$185",
+      "quote": {
+        "paragraph": 8,
+        "sentence": 0,
+        "text": "An emergency call-out costs $185, which includes the first hour on site."
+      },
+      "near": [
+        8,
+        9
+      ]
+    },
+    {
+      "question": "Who pays if stock is lost?",
+      "terms": [
+        "pays",
+        "stock",
+        "lost"
+      ],
+      "hits": [
+        {
+          "paragraph": 15,
+          "score": 7.781,
+          "cover": 0.667
+        }
+      ],
+      "status": "done",
+      "big": "$20,000",
+      "quote": {
+        "paragraph": 15,
+        "sentence": 0,
+        "text": "The contractor is responsible for stock lost because of its own faulty work, up to $20,000 for each event."
+      },
+      "near": [
+        15
+      ]
+    },
+    {
+      "question": "How much can the fees rise?",
+      "terms": [
+        "fees",
+        "rise"
+      ],
+      "hits": [
+        {
+          "paragraph": 13,
+          "score": 4.617,
+          "cover": 1
+        },
+        {
+          "paragraph": 6,
+          "score": 2.713,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 19,
+          "score": 1.814,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 10,
+          "score": 1.648,
+          "cover": 0.5
+        }
+      ],
+      "status": "done",
+      "big": "4%",
+      "quote": {
+        "paragraph": 13,
+        "sentence": 0,
+        "text": "Fees may rise once a year, on 1 February, by no more than 4%."
+      },
+      "near": [
+        13,
+        6
+      ]
+    },
+    {
+      "question": "What is the late payment interest?",
+      "terms": [
+        "late",
+        "payment",
+        "interest"
+      ],
+      "hits": [
+        {
+          "paragraph": 11,
+          "score": 8.87,
+          "cover": 1
+        },
+        {
+          "paragraph": 18,
+          "score": 2.646,
+          "cover": 0.333
+        },
+        {
+          "paragraph": 10,
+          "score": 1.856,
+          "cover": 0.333
+        },
+        {
+          "paragraph": 12,
+          "score": 1.815,
+          "cover": 0.333
+        }
+      ],
+      "status": "done",
+      "big": "1.5%",
+      "quote": {
+        "paragraph": 11,
+        "sentence": 1,
+        "text": "A late payment carries interest at 1.5% a month on the overdue amount."
+      },
+      "near": [
+        11,
+        18
+      ]
+    },
+    {
+      "question": "How long are temperature logs kept?",
+      "terms": [
+        "temperature",
+        "logs",
+        "kept"
+      ],
+      "hits": [
+        {
+          "paragraph": 16,
+          "score": 4.603,
+          "cover": 0.667
+        },
+        {
+          "paragraph": 26,
+          "score": 1.134,
+          "cover": 0.333
+        },
+        {
+          "paragraph": 6,
+          "score": 1.077,
+          "cover": 0.333
+        },
+        {
+          "paragraph": 5,
+          "score": 0.861,
+          "cover": 0.333
+        }
+      ],
+      "status": "done",
+      "big": "12 months",
+      "quote": {
+        "paragraph": 16,
+        "sentence": 0,
+        "text": "The customer will keep temperature logs for 12 months and show them to the contractor on request."
+      },
+      "near": [
+        16,
+        26
+      ]
+    },
+    {
+      "question": "What parts are charged?",
+      "terms": [
+        "part",
+        "charg"
+      ],
+      "hits": [
+        {
+          "paragraph": 12,
+          "score": 5.244,
+          "cover": 1
+        },
+        {
+          "paragraph": 8,
+          "score": 2.465,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 9,
+          "score": 2.272,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 10,
+          "score": 2.117,
+          "cover": 0.5
+        }
+      ],
+      "status": "done",
+      "big": "12%",
+      "quote": {
+        "paragraph": 12,
+        "sentence": 0,
+        "text": "Parts are charged at cost plus 12%."
+      },
+      "near": [
+        12,
+        8
+      ]
+    },
+    {
+      "question": "annual fee F-02",
+      "terms": [
+        "annual",
+        "fee",
+        "f-02"
+      ],
+      "hits": [
+        {
+          "paragraph": 21,
+          "score": 4.777,
+          "cover": 1
+        },
+        {
+          "paragraph": 10,
+          "score": 2.654,
+          "cover": 0.667
+        },
+        {
+          "paragraph": 25,
+          "score": 2.334,
+          "cover": 0.667
+        },
+        {
+          "paragraph": 23,
+          "score": 2.289,
+          "cover": 0.667
+        }
+      ],
+      "status": "done",
+      "big": "$1,940",
+      "quote": {
+        "paragraph": 21,
+        "sentence": 3,
+        "text": "Annual fee $1,940."
+      },
+      "near": [
+        21,
+        10
+      ]
+    },
+    {
+      "question": "Can we cancel?",
+      "terms": [
+        "end"
+      ],
+      "hits": [
+        {
+          "paragraph": 17,
+          "score": 3.089,
+          "cover": 1
+        },
+        {
+          "paragraph": 18,
+          "score": 3.018,
+          "cover": 1
+        },
+        {
+          "paragraph": 19,
+          "score": 2.329,
+          "cover": 1
+        }
+      ],
+      "status": "done",
+      "big": "90 days",
+      "quote": {
+        "paragraph": 17,
+        "sentence": 0,
+        "text": "Either party may end the agreement by giving 90 days’ written notice."
+      },
+      "near": [
+        17,
+        18
+      ]
+    },
+    {
+      "question": "How do we end this agreement early?",
+      "terms": [
+        "end",
+        "early"
+      ],
+      "hits": [
+        {
+          "paragraph": 19,
+          "score": 5.624,
+          "cover": 1
+        },
+        {
+          "paragraph": 17,
+          "score": 3.089,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 18,
+          "score": 3.018,
+          "cover": 0.5
+        }
+      ],
+      "status": "done",
+      "big": "",
+      "quote": {
+        "paragraph": 19,
+        "sentence": 0,
+        "text": "If the customer ends the agreement early for any other reason, fees already invoiced for the current quarter are not refunded."
+      },
+      "near": [
+        19,
+        17
+      ]
+    },
+    {
+      "question": "What happens if we pay late?",
+      "terms": [
+        "pay",
+        "late"
+      ],
+      "hits": [
+        {
+          "paragraph": 11,
+          "score": 3.352,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 18,
+          "score": 2.646,
+          "cover": 0.5
+        }
+      ],
+      "status": "missing",
+      "big": "",
+      "quote": null,
+      "near": [
+        11,
+        18
+      ]
+    },
+    {
+      "question": "Does the contractor have insurance?",
+      "terms": [
+        "contractor",
+        "insurance"
+      ],
+      "hits": [
+        {
+          "paragraph": 16,
+          "score": 0.924,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 9,
+          "score": 0.856,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 18,
+          "score": 0.856,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 7,
+          "score": 0.836,
+          "cover": 0.5
+        }
+      ],
+      "status": "missing",
+      "big": "",
+      "quote": null,
+      "near": [
+        16,
+        9
+      ]
+    },
+    {
+      "question": "When does the engineer arrive?",
+      "terms": [
+        "engineer",
+        "arrive"
+      ],
+      "hits": [
+        {
+          "paragraph": 4,
+          "score": 3.064,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 18,
+          "score": 2.646,
+          "cover": 0.5
+        },
+        {
+          "paragraph": 7,
+          "score": 2.583,
+          "cover": 0.5
+        }
+      ],
+      "status": "missing",
+      "big": "",
+      "quote": null,
+      "near": [
+        4,
+        18
+      ]
+    },
+    {
+      "question": "How much notice do we have to give?",
+      "terms": [
+        "notice",
+        "give"
+      ],
+      "hits": [
+        {
+          "paragraph": 4,
+          "score": 5.587,
+          "cover": 1
+        },
+        {
+          "paragraph": 17,
+          "score": 3.111,
+          "cover": 0.5
+        }
+      ],
+      "status": "done",
+      "big": "",
+      "quote": {
+        "paragraph": 4,
+        "sentence": 0,
+        "text": "Before each visit the contractor will give the customer at least five working days’ notice and name the engineer who will attend."
+      },
+      "near": [
+        4,
+        17
+      ]
+    },
+    {
+      "question": "Who is the customer?",
+      "terms": [
+        "customer"
+      ],
+      "hits": [
+        {
+          "paragraph": 16,
+          "score": 1.387,
+          "cover": 1
+        },
+        {
+          "paragraph": 6,
+          "score": 1.318,
+          "cover": 1
+        },
+        {
+          "paragraph": 19,
+          "score": 1.318,
+          "cover": 1
+        },
+        {
+          "paragraph": 18,
+          "score": 1.285,
+          "cover": 1
+        }
+      ],
+      "status": "done",
+      "big": "12 months",
+      "quote": {
+        "paragraph": 16,
+        "sentence": 0,
+        "text": "The customer will keep temperature logs for 12 months and show them to the contractor on request."
+      },
+      "near": [
+        16,
+        6
+      ]
+    },
+    {
+      "question": "What is it?",
+      "terms": [],
+      "hits": [],
+      "status": "missing",
+      "big": "",
+      "quote": null,
+      "near": []
+    },
+    {
+      "question": "kapan perjanjian berakhir?",
+      "terms": [
+        "kapan",
+        "perjanjian",
+        "berakhir"
+      ],
+      "hits": [],
+      "status": "missing",
+      "big": "",
+      "quote": null,
+      "near": []
+    }
+  ]
+}

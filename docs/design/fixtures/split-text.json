@@ -1,0 +1,90 @@
+{
+  "note": "Output of the prototype when an edited text is saved over document.json. A heading is recognised only if its exact text was already a heading.",
+  "cases": [
+    {
+      "input": "Parties and term\n\nFirst para. Second.\n\n   \n\nNew heading\n\nline a\nline b",
+      "blocks": [
+        {
+          "kind": "h",
+          "page": 1,
+          "text": "Parties and term"
+        },
+        {
+          "kind": "p",
+          "page": 1,
+          "number": 1,
+          "section": "Parties and term",
+          "text": "First para. Second.",
+          "sentences": [
+            "First para.",
+            "Second."
+          ]
+        },
+        {
+          "kind": "p",
+          "page": 1,
+          "number": 2,
+          "section": "Parties and term",
+          "text": "New heading",
+          "sentences": [
+            "New heading"
+          ]
+        },
+        {
+          "kind": "p",
+          "page": 1,
+          "number": 3,
+          "section": "Parties and term",
+          "text": "line a\nline b",
+          "sentences": [
+            "line a\nline b"
+          ]
+        }
+      ]
+    },
+    {
+      "input": "Costs $1.50 e.g. Monday. Next one? Yes. and then",
+      "blocks": [
+        {
+          "kind": "p",
+          "page": 1,
+          "number": 1,
+          "section": "",
+          "text": "Costs $1.50 e.g. Monday. Next one? Yes. and then",
+          "sentences": [
+            "Costs $1.50 e.g.",
+            "Monday.",
+            "Next one?",
+            "Yes. and then"
+          ]
+        }
+      ]
+    },
+    {
+      "input": "One.\nTwo.\n\n\n\nThree.",
+      "blocks": [
+        {
+          "kind": "p",
+          "page": 1,
+          "number": 1,
+          "section": "",
+          "text": "One.\nTwo.",
+          "sentences": [
+            "One.",
+            "Two."
+          ]
+        },
+        {
+          "kind": "p",
+          "page": 1,
+          "number": 2,
+          "section": "",
+          "text": "Three.",
+          "sentences": [
+            "Three."
+          ]
+        }
+      ]
+    }
+  ]
+}

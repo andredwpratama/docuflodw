@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Extract fields into rows</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wght@400..700&family=Special+Gothic+Expanded+One&family=Literata:opsz,wght@7..72,400..700&display=swap">
+<style>
+body{margin:0;background:#1427EB}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:#FF7138;color:#0A0F3D}::placeholder{color:#4A5280;opacity:1}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+input,textarea{caret-color:#1427EB}button{cursor:pointer}button:disabled{cursor:not-allowed}
+a{color:inherit}a:hover{color:inherit}
+:focus-visible{outline:3px solid #0A0F3D;outline-offset:2px}.onblue :focus-visible,.onblue:focus-visible{outline-color:#FFFFFF}.sheetface :focus-visible{outline-color:#1427EB}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.press{transition:transform 140ms cubic-bezier(0.23,1,0.32,1),background-color 120ms ease,color 120ms ease}
+.press:active:not(:disabled){transform:scale(0.97)}
+.pop{opacity:0;visibility:hidden;transform:scale(0.96);transition:opacity 100ms ease,transform 100ms cubic-bezier(0.23,1,0.32,1),visibility 0s 100ms}
+.pop[data-open="yes"]{opacity:1;visibility:visible;transform:none;transition:opacity 160ms cubic-bezier(0.23,1,0.32,1),transform 160ms cubic-bezier(0.23,1,0.32,1),visibility 0s}
+.pop[data-instant="yes"]{transition:none!important}
+.toast{opacity:0;visibility:hidden;transform:translateY(100%);transition:opacity 200ms ease,transform 200ms ease,visibility 0s 200ms}
+.toast[data-open="yes"]{opacity:1;visibility:visible;transform:none;transition:opacity 400ms ease,transform 400ms ease,visibility 0s}
+.enter{transition:opacity 200ms cubic-bezier(0.23,1,0.32,1),transform 200ms cubic-bezier(0.23,1,0.32,1)}
+.flow{animation:flow 280ms cubic-bezier(0.77,0,0.175,1)}@keyframes flow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes fade{from{opacity:0}}
+@starting-style{.enter{opacity:0;transform:translateY(8px)}}
+.spin{animation:spin 700ms linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+@media (hover:hover) and (pointer:fine){.h-ice:hover:not(:disabled){background-color:#DCE7FF!important}.h-deep:hover:not(:disabled){background-color:#0E1BB0!important}.h-ink:hover:not(:disabled){background-color:#0A0F3D!important;color:#FFFFFF!important}}
+@media (prefers-reduced-motion:reduce){.flow{animation:fade 160ms ease}.press,.pop,.toast,.enter{transition-property:opacity,background-color,color,visibility}.press:active:not(:disabled),.pop,.toast{transform:none}.spin{animation:none}@starting-style{.enter{transform:none}}}
+.slim{scrollbar-width:thin;scrollbar-color:#B4CBFF transparent}
+@media (max-width:1080px){.shell{height:auto!important}.cols,.stage{flex-direction:column!important}.setup{flex:none!important}.link{display:none!important}.stage{flex:none!important;gap:0;padding-bottom:32px!important}.stage>*{flex:none!important;width:100%!important}.stage>:first-child{height:264px}.stage>:last-child{height:auto!important;padding:28px 0 0!important;gap:20px}}
+</style>
+</helmet>
+<div class="shell" style="position: relative; height: 100vh; min-height: 860px; overflow: hidden; display: flex; flex-direction: column; font-family: 'Special Gothic', 'Segoe UI', system-ui, sans-serif; font-size: 16px; line-height: 1.5; color: #FFFFFF; background: #1427EB">
+<header class="onblue" style="flex: none; position: relative; z-index: 8; min-height: 80px; padding: 0 48px 0 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; color: #FFFFFF">
+<span style="flex: 1 1 300px; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 3h15l5 5v23H4z" fill="currentColor"></path><path d="M4 14h20c4 0 3 6 10 6v8c-8 0-6-7-10-7H4z" fill="#FF7138"></path></svg>DocuFlow</span>
+<nav aria-label="Main" style="display: flex; gap: 4px; padding: 5px; border-radius: 16px; background: #0E1BB0">
+<a class="press" href="Library.dc.html" style="min-height: 44px; padding: 0 22px; display: flex; align-items: center; border-radius: 12px; text-decoration: none">Library</a>
+<a class="press" href="Main.dc.html" style="min-height: 44px; padding: 0 22px; display: flex; align-items: center; border-radius: 12px; text-decoration: none">Ask</a>
+<a aria-current="page" href="Extract.dc.html" style="min-height: 44px; padding: 0 22px; display: flex; align-items: center; border-radius: 12px; background: #FFFFFF; color: #0A0F3D; font-weight: 700; text-decoration: none">Extract</a>
+</nav>
+<div style="flex: 1 1 300px; display: flex; align-items: center; justify-content: flex-end; gap: 8px">
+<div onBlur="{{ closePop }}" onKeyDown="{{ escPop }}" style="position: relative">
+<button class="press {{ barHover }}" type="button" onClick="{{ toggleQuota }}" aria-expanded="{{ quotaOpen }}" aria-controls="quota-pop" aria-label="{{ quotaText }}" style="min-height: 48px; padding: 0 12px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 12px; background: transparent"><span style="font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 24px">{{ left }}</span><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 5px"><span style="font-size: 13px; line-height: 1">{{ leftText }}</span><span aria-hidden="true" style="display: flex; gap: 2px"><sc-for list="{{ ticks }}" as="t" hint-placeholder-count="20"><span style="width: 4px; height: 10px; border-radius: 1px; background: currentColor; opacity: {{ t.o }}"></span></sc-for></span></span></button>
+<div id="quota-pop" class="pop" data-open="{{ quotaPop }}" data-instant="{{ instant }}" style="position: absolute; z-index: 9; right: 0; top: 56px; width: 320px; padding: 24px; border-radius: 18px; background: #FFFFFF; color: #0A0F3D; transform-origin: 70% 0; box-shadow: 0 24px 60px rgba(10, 15, 61, 0.35)">
+<p style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Free AI answers, back at 07:00</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A5280">Deep analysis and Extract use them. Fast scan never does, so you can always search a document.</p>
+</div>
+</div>
+<div onBlur="{{ closePop }}" onKeyDown="{{ escPop }}" style="position: relative">
+<button class="press {{ barHover }}" type="button" onClick="{{ toggleAccount }}" aria-expanded="{{ accountOpen }}" aria-controls="account-pop" style="min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; font-size: 16px">Account</button>
+<div id="account-pop" class="pop" data-open="{{ accountPop }}" data-instant="{{ instant }}" style="position: absolute; z-index: 9; right: 0; top: 56px; width: 230px; padding: 10px; display: flex; flex-direction: column; border-radius: 18px; background: #FFFFFF; color: #0A0F3D; transform-origin: 85% 0; box-shadow: 0 24px 60px rgba(10, 15, 61, 0.35)">
+<p style="margin: 0; padding: 8px 12px; font-size: 14px; color: #4A5280">Signed in with Google</p>
+<a class="h-ice" href="#security" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; border-radius: 10px; text-decoration: none">Security</a>
+<a class="h-ice" href="#privacy" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; border-radius: 10px; text-decoration: none">Privacy</a>
+<a class="h-ice" href="Start.dc.html" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; border-radius: 10px; text-decoration: none">Sign out</a>
+</div>
+</div>
+</div>
+</header>
+<main class="cols" style="flex: 1; min-height: 0; display: flex">
+<section class="setup onblue slim" aria-label="What to extract" style="flex: 0 0 352px; min-height: 0; overflow-y: auto; padding: 26px 28px 18px 56px; display: flex; flex-direction: column; gap: 12px; border-radius: 0 36px 0 0; background: #0E1BB0">
+<h1 style="margin: 0; font-family: Literata, Georgia, 'Times New Roman', serif; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em">Cold store maintenance agreement</h1>
+<fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0 0 4px; font-size: 14px">One row for each</legend><div style="padding: 4px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; background: #1427EB">
+<label style="min-height: 44px; padding: 0 10px; display: flex; align-items: center; gap: 8px; border-radius: 11px; background: {{ itemBg }}; color: {{ itemInk }}; font-weight: 600; cursor: pointer"><input type="radio" name="shape" checked="{{ isItem }}" onChange="{{ setItem }}" style="width: 18px; height: 18px; margin: 0; accent-color: #1427EB">Item</label>
+<label style="min-height: 44px; padding: 0 10px; display: flex; align-items: center; gap: 8px; border-radius: 11px; background: {{ docBg }}; color: {{ docInk }}; font-weight: 600; cursor: pointer"><input type="radio" name="shape" checked="{{ isDoc }}" onChange="{{ setDoc }}" style="width: 18px; height: 18px; margin: 0; accent-color: #1427EB">Document</label></div></fieldset>
+<sc-if value="{{ isItem }}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">The item is a<input value="{{ item }}" onChange="{{ onItem }}" style="width: 100%; height: 44px; padding: 0; border: 0; border-bottom: 2px solid #8FAEFF; background: transparent; font-size: 18px; font-weight: 600; caret-color: #FFFFFF"></label></sc-if>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 14px; font-weight: 400">{{ fieldCount }} fields</h2><button class="press h-ink" type="button" onClick="{{ addField }}" style="min-height: 44px; padding: 0 12px; margin-right: -12px; border: 0; border-radius: 10px; background: transparent; font-size: 15px; font-weight: 700">Add field</button></div>
+<sc-for list="{{ fields }}" as="f" hint-placeholder-count="7"><div style="display: grid; grid-template-columns: minmax(0, 1fr) 84px 44px; align-items: center; border-top: 1px solid #3D50F5"><input value="{{ f.name }}" onChange="{{ f.rename }}" aria-label="{{ f.nameLabel }}" placeholder="Name this field" style="min-width: 0; height: 44px; padding: 0; border: 0; background: transparent; font-size: 16px; font-weight: 600; caret-color: #FFFFFF"><select value="{{ f.type }}" onChange="{{ f.retype }}" aria-label="{{ f.typeLabel }}" style="height: 44px; padding: 0; border: 0; border-radius: 8px; background: #0E1BB0; font-size: 15px; color: #DCE7FF"><option value="Text">Text</option><option value="Number">Number</option><option value="Money">Money</option><option value="Date">Date</option></select><button class="press h-ink" type="button" onClick="{{ f.remove }}" aria-label="{{ f.removeLabel }}" style="width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button></div></sc-for>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px"><button class="press h-ink" type="button" onClick="{{ run }}" disabled="{{ cannotRun }}" style="min-height: 56px; border: 2px solid #FFFFFF; border-radius: 16px; background: {{ runBg }}; color: {{ runInk }}; font-size: 18px; font-weight: 700">{{ runText }}</button><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #DCE7FF">{{ runNote }}</p></div>
+</section>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+<section class="stage" aria-label="Check a value" style="flex: 0 0 336px; padding: 8px 48px 0 48px; display: flex; align-items: stretch">
+<div style="position: relative; flex: 0 0 322px"><div aria-hidden="true" style="position: absolute; inset: 14px 0 -60px 0; border-radius: 4px; background: #B4CBFF; transform: rotate(-3deg)"></div>
+<div style="position: absolute; inset: 0 0 -40px 0; border-radius: 4px 4px 0 0; background: #FFFFFF; color: #0A0F3D; font-family: Literata, Georgia, 'Times New Roman', serif; box-shadow: 0 16px 40px rgba(10, 15, 61, 0.4)">
+<p style="margin: 0; padding: 20px 24px 4px; font-size: 20px; font-weight: 700; line-height: 1.25">{{ pick.sec }}</p><p style="margin: 0; padding: 0 24px; font-family: 'Special Gothic', 'Segoe UI', system-ui, sans-serif; font-size: 14px; color: #4A5280">Page {{ pick.page }}, paragraph {{ pick.n }}</p>
+<div style="position: absolute; left: 0; right: 0; top: 92px; height: 172px; padding: 12px 24px; display: flex; align-items: center; background: {{ pick.block }}"><p style="margin: 0; font-size: 16px; line-height: 1.55">{{ pick.before }}<span style="padding: 1px 3px; background: #0A0F3D; color: #FFFFFF">{{ pick.mark }}</span>{{ pick.after }}</p></div>
+</div></div>
+<svg class="link" aria-hidden="true" viewBox="0 0 100 300" preserveAspectRatio="none" style="position: relative; flex: 0 0 72px; width: 72px; height: 300px; margin: 0 -1px"><path d="M0 92C50 92 50 0 100 0V300C50 300 50 264 0 264Z" fill="{{ pick.block }}"></path></svg>
+<div style="position: relative; flex: 1 1 0; min-width: 0; height: 300px; padding: 20px 24px 20px 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; border-radius: 0 28px 28px 0; background: {{ pick.block }}; color: #0A0F3D">
+<div><p style="margin: 0; font-size: 16px; font-weight: 600">{{ pick.title }}</p>
+<p style="margin: 4px 0 0; font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: {{ pick.size }}; line-height: 1.02; letter-spacing: -0.04em">{{ pick.shown }}</p></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 16px; line-height: 1.4">{{ pick.why }}</p>
+<form onSubmit="{{ keep }}" style="display: flex; flex-wrap: wrap; gap: 8px"><input value="{{ pick.value }}" onChange="{{ onValue }}" aria-label="{{ pick.title }}" style="flex: 1 1 88px; min-width: 0; height: 48px; padding: 0 12px; border: 2px solid #0A0F3D; border-radius: 12px; background: #FFFFFF; font-family: Literata, Georgia, 'Times New Roman', serif"><button class="press h-ink" type="submit" style="min-height: 48px; padding: 0 12px; border: 2px solid #0A0F3D; border-radius: 12px; background: transparent; font-weight: 700">{{ pick.keepText }}</button><sc-if value="{{ pick.hasFix }}" hint-placeholder-val="{{ true }}"><button class="press" type="button" onClick="{{ useFix }}" style="min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: #0A0F3D; color: #FFFFFF; font-weight: 700">{{ pick.fixText }}</button></sc-if><sc-if value="{{ pick.hasNext }}" hint-placeholder-val="{{ false }}"><button class="press" type="button" onClick="{{ goNext }}" style="min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: #0A0F3D; color: #FFFFFF; font-weight: 700">Next to check</button></sc-if></form>
+</div></div>
+<div style="flex: 0 0 180px; padding-left: 32px; display: flex; flex-direction: column; justify-content: space-between; height: 300px">
+<p style="margin: 0"><span style="display: block; font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 88px; line-height: 0.95; letter-spacing: -0.04em">{{ good }}</span><span style="display: block; margin-top: 6px; font-size: 16px; line-height: 1.35">{{ ofAll }} found in the text or checked</span></p>
+<div aria-hidden="true" style="display: grid; grid-template-columns: {{ dotCols }}; gap: 5px"><sc-for list="{{ dots }}" as="x" hint-placeholder-count="42"><span style="aspect-ratio: 1; max-height: 17px; border-radius: {{ x.r }}; background: {{ x.bg }}"></span></sc-for></div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<section style="flex: 1; min-height: 0; padding: 16px 48px 0; display: flex; flex-direction: column; gap: 28px; overflow: hidden">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 32px"><h2 style="margin: 0; font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 72px; font-weight: 400; line-height: 0.98; letter-spacing: -0.04em">Pull rows out of prose</h2><p style="flex: 0 0 270px; margin: 8px 0 0; font-size: 18px">Name the fields you want on the left. Each value is then compared with the document, word for word.</p></div>
+<svg viewBox="0 0 990 560" width="100%" aria-hidden="true" style="flex: none; display: block"><path d="M20 30l330-14 24 600-330 14z" fill="#6E8BFF"></path><path d="M30 10h340v600H30z" fill="#FFFFFF"></path><g fill="#B4CBFF"><rect x="66" y="50" width="190" height="16" rx="2" fill="#0A0F3D"></rect><rect x="66" y="90" width="260" height="9" rx="1"></rect><rect x="66" y="112" width="230" height="9" rx="1"></rect><rect x="66" y="246" width="262" height="9" rx="1"></rect><rect x="66" y="268" width="180" height="9" rx="1"></rect><rect x="66" y="402" width="250" height="9" rx="1"></rect><rect x="66" y="424" width="214" height="9" rx="1"></rect></g><path d="M30 140H370C480 140 480 60 590 60H990V150H590C480 150 480 222 370 222H30z" fill="#FF7138"></path><path d="M30 296H370C480 296 480 230 590 230H990V320H590C480 320 480 378 370 378H30z" fill="#FFD0BC"></path><path d="M30 452H370C480 452 480 400 590 400H990V490H590C480 490 480 534 370 534H30z" fill="#B4CBFF"></path><g fill="#0A0F3D"><rect x="66" y="162" width="250" height="10" rx="1"></rect><rect x="66" y="188" width="190" height="10" rx="1"></rect><rect x="66" y="318" width="226" height="10" rx="1"></rect><rect x="66" y="344" width="262" height="10" rx="1"></rect><rect x="66" y="474" width="240" height="10" rx="1"></rect><rect x="66" y="500" width="150" height="10" rx="1"></rect><g><rect x="610" y="98" width="70" height="14" rx="2"></rect><rect x="720" y="98" width="110" height="14" rx="2"></rect><rect x="870" y="98" width="84" height="14" rx="2"></rect><rect x="610" y="268" width="70" height="14" rx="2"></rect><rect x="720" y="268" width="92" height="14" rx="2"></rect><rect x="870" y="268" width="84" height="14" rx="2"></rect><rect x="610" y="438" width="70" height="14" rx="2"></rect><rect x="720" y="438" width="124" height="14" rx="2"></rect><rect x="870" y="438" width="60" height="14" rx="2"></rect></g></g></svg>
+</section>
+</sc-if>
+<sc-if value="{{ isBusy }}" hint-placeholder-val="{{ false }}">
+<section role="status" style="flex: 1; min-height: 0; padding: 16px 48px 0; display: flex; flex-direction: column; gap: 28px; overflow: hidden"><h2 style="margin: 0; display: flex; align-items: center; gap: 24px; font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 72px; font-weight: 400; line-height: 0.98; letter-spacing: -0.04em"><svg class="spin" width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#0E1BB0" stroke-width="7"></circle><path d="M16 4a12 12 0 0 1 12 12" fill="none" stroke="#FF7138" stroke-width="7"></path></svg>Reading</h2><svg viewBox="0 0 990 560" width="100%" aria-hidden="true" style="flex: none; display: block"><path d="M20 30l330-14 24 600-330 14z" fill="#6E8BFF"></path><path d="M30 10h340v600H30z" fill="#FFFFFF"></path><g fill="#B4CBFF"><rect x="66" y="50" width="190" height="16" rx="2" fill="#0A0F3D"></rect><rect x="66" y="90" width="260" height="9" rx="1"></rect><rect x="66" y="112" width="230" height="9" rx="1"></rect><rect x="66" y="246" width="262" height="9" rx="1"></rect><rect x="66" y="268" width="180" height="9" rx="1"></rect><rect x="66" y="402" width="250" height="9" rx="1"></rect><rect x="66" y="424" width="214" height="9" rx="1"></rect></g><path d="M30 140H370C480 140 480 60 590 60H990V150H590C480 150 480 222 370 222H30z" fill="#FF7138"></path><path d="M30 296H370C480 296 480 230 590 230H990V320H590C480 320 480 378 370 378H30z" fill="#FFD0BC"></path><path d="M30 452H370C480 452 480 400 590 400H990V490H590C480 490 480 534 370 534H30z" fill="#B4CBFF"></path><g fill="#0A0F3D"><rect x="66" y="162" width="250" height="10" rx="1"></rect><rect x="66" y="188" width="190" height="10" rx="1"></rect><rect x="66" y="318" width="226" height="10" rx="1"></rect><rect x="66" y="344" width="262" height="10" rx="1"></rect><rect x="66" y="474" width="240" height="10" rx="1"></rect><rect x="66" y="500" width="150" height="10" rx="1"></rect><g><rect x="610" y="98" width="70" height="14" rx="2"></rect><rect x="720" y="98" width="110" height="14" rx="2"></rect><rect x="870" y="98" width="84" height="14" rx="2"></rect><rect x="610" y="268" width="70" height="14" rx="2"></rect><rect x="720" y="268" width="92" height="14" rx="2"></rect><rect x="870" y="268" width="84" height="14" rx="2"></rect><rect x="610" y="438" width="70" height="14" rx="2"></rect><rect x="720" y="438" width="124" height="14" rx="2"></rect><rect x="870" y="438" width="60" height="14" rx="2"></rect></g></g></svg></section>
+</sc-if>
+<sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+<section class="sheetface" aria-label="Rows" style="position: relative; flex: 1; min-height: 0; padding: 12px 0 0 48px; display: flex; flex-direction: column; background: #FFFFFF; color: #0A0F3D; box-shadow: 0 -10px 40px rgba(10, 15, 61, 0.3)">
+<div style="flex: none; padding-right: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">{{ summary }}</h2>
+<div style="display: flex; align-items: center; gap: 12px"><label style="min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer"><input type="checkbox" checked="{{ onlyCheck }}" onChange="{{ toggleOnly }}" style="width: 20px; height: 20px; margin: 0; accent-color: #1427EB">Only rows to check</label>
+<div onBlur="{{ closePop }}" onKeyDown="{{ escPop }}" style="position: relative"><button class="press h-ink" type="button" onClick="{{ toggleExport }}" aria-expanded="{{ exportOpen }}" aria-controls="export-pop" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 12px; background: #1427EB; color: #FFFFFF; font-weight: 700">Export</button>
+<div id="export-pop" class="pop" data-open="{{ exportPop }}" data-instant="{{ instant }}" style="position: absolute; z-index: 9; right: 0; top: 52px; width: 300px; padding: 10px; display: flex; flex-direction: column; border-radius: 18px; background: #FFFFFF; transform-origin: 85% 0; box-shadow: 0 24px 60px rgba(10, 15, 61, 0.35)">
+<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 6px; padding: 12px; border-radius: 10px; font-size: 15px; line-height: 1.4; background: #FFD0BC">{{ openText }} The file marks them in a To check column.</p></sc-if>
+<button class="h-ice" type="button" onClick="{{ saveCsv }}" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; text-align: left">Download CSV</button><button class="h-ice" type="button" onClick="{{ saveJson }}" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; text-align: left">Download JSON</button><button class="h-ice" type="button" onClick="{{ copyRows }}" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; text-align: left">Copy rows for a spreadsheet</button></div></div></div></div>
+<div class="slim {{ arrive }}" style="flex: 1; min-height: 0; overflow: auto; padding: 0 48px 24px 0">
+<table style="font-variant-numeric: tabular-nums; width: 100%; min-width: {{ tableMin }}; border-collapse: collapse; table-layout: fixed"><thead><tr><sc-for list="{{ heads }}" as="h" hint-placeholder-count="7"><th scope="col" style="position: sticky; top: 0; z-index: 1; height: 40px; padding: 0 8px; background: #FFFFFF; text-align: left; font-size: 14px; font-weight: 400; color: #4A5280">{{ h.name }}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><tr><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><td style="padding: 0; border-top: 1px solid #B4CBFF"><button type="button" class="h-ice" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" aria-label="{{ c.label }}" style="width: 100%; height: 53px; padding: 0 5px; border: 3px solid {{ c.edge }}; border-radius: 8px; background: {{ c.bg }}; color: {{ c.ink }}; font-family: {{ c.face }}; font-size: 15px; font-weight: {{ c.weight }}; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.text }}</button></td></sc-for></tr></sc-for></tbody></table>
+<sc-if value="{{ noneToCheck }}" hint-placeholder-val="{{ false }}"><p style="margin: 16px 0 0 10px; font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 32px">Every value is checked</p></sc-if>
+</div>
+</section>
+</sc-if>
+</div>
+</main>
+<div class="toast onblue" data-open="{{ toastOpen }}" role="status" style="position: absolute; z-index: 10; left: 56px; bottom: 28px; min-height: 60px; padding: 8px 8px 8px 24px; display: flex; align-items: center; gap: 20px; border-radius: 18px; background: #0A0F3D; color: #FFFFFF; box-shadow: 0 18px 50px rgba(10, 15, 61, 0.45)"><span style="padding-right: 16px">{{ toastText }}</span><sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}"><button class="press" type="button" onClick="{{ undo }}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 12px; background: #FFFFFF; color: #0A0F3D; font-weight: 700">Undo</button></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["results","before first run"],"default":"results","section":"State"},"$preview":{"width":1440,"height":900}}'>
+const DOC = [
+  ['h', 1, 'Parties and term'],
+  ['p', 1, 'This agreement is made between Northmoor Refrigeration Services (the contractor) and Pell Street Bakery Supplies (the customer) for the maintenance of the refrigeration units listed in Schedule A.'],
+  ['p', 1, 'The agreement starts on 1 February 2027 and runs for 24 months. It then continues from month to month until either party ends it.'],
+  ['h', 1, 'Planned maintenance'],
+  ['p', 1, 'The contractor will service each unit at the interval shown in Schedule A. Visits take place on weekdays between 06:00 and 14:00 unless both parties agree another time in writing.'],
+  ['p', 1, 'Before each visit the contractor will give the customer at least five working days\u2019 notice and name the engineer who will attend.'],
+  ['p', 1, 'Each visit covers compressor oil, door seals, condenser cleaning, refrigerant pressure and a calibrated temperature check. A written report is sent within three working days.'],
+  ['h', 2, 'Emergency call-outs'],
+  ['p', 2, 'If a unit rises above its alarm temperature, the customer may request an emergency call-out at any hour by telephone.'],
+  ['p', 2, 'The contractor will arrive within four hours for a freezer and within eight hours for a chiller, measured from the time of the call.'],
+  ['p', 2, 'An emergency call-out costs $185, which includes the first hour on site. Further time is charged at $92 an hour, in half-hour steps.'],
+  ['p', 2, 'No call-out charge applies when the fault is in a part the contractor fitted within the previous 90 days.'],
+  ['h', 2, 'Fees and payment'],
+  ['p', 2, 'The annual fee for all units is $8,340, as itemised in Schedule A. The contractor invoices it in four equal parts at the start of each quarter.'],
+  ['p', 2, 'Invoices are due within 30 days of the invoice date. A late payment carries interest at 1.5% a month on the overdue amount.'],
+  ['p', 2, 'Parts are charged at cost plus 12%. The contractor must obtain written approval before fitting any part that costs more than $250.'],
+  ['p', 2, 'Fees may rise once a year, on 1 February, by no more than 4%. The contractor must tell the customer at least 60 days beforehand.'],
+  ['h', 3, 'Responsibilities'],
+  ['p', 3, 'The customer will keep the area around each unit clear, provide safe access and tell the contractor about any fault within 24 hours of noticing it.'],
+  ['p', 3, 'The contractor is responsible for stock lost because of its own faulty work, up to $20,000 for each event. It is not responsible for stock lost during a power cut.'],
+  ['p', 3, 'The customer will keep temperature logs for 12 months and show them to the contractor on request.'],
+  ['h', 3, 'Ending the agreement'],
+  ['p', 3, 'Either party may end the agreement by giving 90 days\u2019 written notice. Notice given during the first 12 months takes effect only at the end of those 12 months.'],
+  ['p', 3, 'The customer may end the agreement at once if the contractor misses two planned visits in a row, or arrives late for an emergency call-out.'],
+  ['p', 3, 'If the customer ends the agreement early for any other reason, fees already invoiced for the current quarter are not refunded.'],
+  ['h', 4, 'Schedule A, units covered'],
+  ['p', 4, 'Unit F-01, walk-in freezer, loading bay. Alarm temperature \u221215 \u00b0C. Serviced every 3 months, first visit 8 February 2027. Annual fee $1,940.'],
+  ['p', 4, 'Unit F-02, walk-in freezer, main store. Alarm temperature \u221215 \u00b0C. Serviced every 3 months, first visit 8 February 2027. Annual fee $1,940.'],
+  ['p', 4, 'Unit C-01, walk-in chiller, main store. Alarm temperature 7 \u00b0C. Serviced every 6 months, first visit 15 February 2027. Annual fee $1,180.'],
+  ['p', 4, 'Unit C-02, walk-in chiller, dispatch. Alarm temperature 7 \u00b0C. Serviced every 6 months, first visit 15 February 2027. Annual fee $1,180.'],
+  ['p', 4, 'Unit B-01, blast chiller, bakery floor. Alarm temperature 5 \u00b0C. Serviced every 4 months, first visit 22 February 2027. Annual fee $1,460.'],
+  ['p', 4, 'Unit D-01, display chiller, shop counter. Alarm temperature 7 \u00b0C. Serviced every 12 months, first visit to be agreed. Annual fee $640.'],
+  ['p', 4, 'An alarm temperature in this schedule may be changed only by written agreement of both parties.']
+];
+function number(list) {
+  let n = 0, sec = '';
+  return list.map(([k, page, text]) => {
+    if (k === 'h') { sec = text; return { k, page, text }; }
+    n += 1;
+    return { k, page, text, n, sec, s: text.split(/(?<=[.?!])\s+(?=[A-Z])/) };
+  });
+}
+const STOP = new Set('a an the of to in for on at by is are be do does did we i you our my your this that it its and or if with from as can may will would should must have has had was were what when who which how why where there any about tell me say says document agreement much many long get happen happens mean'.split(' '));
+const SAME = { cancel: 'end', terminate: 'end', leave: 'end', stop: 'end', exit: 'end', price: 'cost', charge: 'cost', expense: 'cost', overdue: 'late', spoil: 'lost', spoiled: 'lost', damage: 'lost', repair: 'service', maintain: 'service', increase: 'rise', yearly: 'annual', raise: 'rise', urgent: 'emergency', bill: 'invoice', begin: 'start' };
+function stem(w) {
+  let x = w;
+  if (x.length > 4) x = x.replace(/(ies)$/, 'y').replace(/(ing|ed)$/, '').replace(/([^s])s$/, '$1');
+  return SAME[w] || SAME[x] || x;
+}
+const words = (t) => (t.toLowerCase().replace(/call-outs?/g, 'callout').match(/[a-z0-9$][a-z0-9$.,-]*[a-z0-9]|[a-z0-9]/g) || []);
+const terms = (t) => words(t).filter((w) => !STOP.has(w)).map(stem);
+function rank(paras, q) {
+  const qs = [...new Set(terms(q))];
+  if (!qs.length) return { qs, hits: [] };
+  const docs = paras.map((p) => terms(p.text + ' ' + p.sec));
+  const avg = docs.reduce((a, d) => a + d.length, 0) / (docs.length || 1);
+  const idf = {};
+  qs.forEach((t) => { const df = docs.filter((d) => d.includes(t)).length; idf[t] = Math.log(1 + (docs.length - df + 0.5) / (df + 0.5)); });
+  const hits = paras.map((p, i) => {
+    let score = 0, seen = 0;
+    qs.forEach((t) => { const f = docs[i].filter((x) => x === t).length; if (f) { seen += 1; score += idf[t] * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * docs[i].length / avg)); } });
+    return { p, score, cover: seen / qs.length };
+  }).filter((h) => h.score > 0).sort((a, b) => b.score - a.score);
+  return { qs, hits };
+}
+function bestSentence(p, qs) {
+  let best = 0, top = -1;
+  p.s.forEach((s, i) => { const t = terms(s), c = qs.filter((x) => t.includes(x)).length; if (c > top) { top = c; best = i; } });
+  return best;
+}
+const WRITTEN = [
+  { need: ['end'], big: '90 days', segs: [{ t: 'Give 90 days\u2019 written notice.', n: 17, s: 0 }, { t: 'During the first 12 months, that notice only takes effect once the 12 months are over.', n: 17, s: 1 }, { t: 'You can end it at once if the contractor misses two planned visits in a row or is late for an emergency call-out.', n: 18, s: 0 }], read: [17, 18, 19, 2] },
+  { need: ['callout'], big: '$185', segs: [{ t: 'A call-out costs $185, including the first hour on site.', n: 8, s: 0 }, { t: 'After that it is $92 an hour, charged in half-hour steps.', n: 8, s: 1 }, { t: 'It is free if the fault is in a part they fitted in the previous 90 days.', n: 9, s: 0 }], read: [8, 9, 6, 7] },
+  { need: ['late'], big: '1.5%', segs: [{ t: 'Invoices are due within 30 days.', n: 11, s: 0 }, { t: 'After that, interest of 1.5% a month applies to the overdue amount.', n: 11, s: 1 }], read: [11, 10, 13, 12] },
+  { need: ['lost'], big: '$20,000', segs: [{ t: 'The contractor covers stock lost through its own faulty work, up to $20,000 for each event.', n: 15, s: 0 }, { t: 'It does not cover stock lost in a power cut.', n: 15, s: 1 }], read: [15, 14, 9, 6] },
+  { need: ['rise'], big: '4%', segs: [{ t: 'Fees can rise once a year, on 1 February, by at most 4%.', n: 13, s: 0 }, { t: 'You must be told at least 60 days beforehand.', n: 13, s: 1 }], read: [13, 10, 12, 5] }
+];
+function answer(paras, q, mode, edited) {
+  const { qs, hits } = rank(paras, q);
+  const near = hits.slice(0, 2).map((h) => h.p.n);
+  const good = hits.filter((h) => h.cover > 0.5);
+  if (mode === 'fast') {
+    if (!good.length) return { status: 'missing', segs: [], read: paras.length, near };
+    const p = good[0].p, i = bestSentence(p, qs);
+    return { status: 'done', quote: true, big: figure(p.s[i]), segs: [{ t: p.s[i], n: p.n, s: i }], read: paras.length, near };
+  }
+  const w = !edited && WRITTEN.find((x) => x.need.every((t) => qs.includes(t)));
+  if (w) return { status: 'done', big: w.big, segs: w.segs, readList: w.read, read: w.read.length, near };
+  if (!good.length) return { status: 'missing', segs: [], readList: hits.slice(0, 4).map((h) => h.p.n), read: Math.min(4, hits.length), near };
+  return { status: 'done', quote: true, big: figure(good[0].p.s[bestSentence(good[0].p, qs)]), segs: good.slice(0, 2).map((h) => { const i = bestSentence(h.p, qs); return { t: h.p.s[i], n: h.p.n, s: i }; }), readList: hits.slice(0, 4).map((h) => h.p.n), read: Math.min(4, hits.length), near };
+}
+
+function parseText(old, draft) {
+  const heads = new Set(old.filter((b) => b.k === 'h').map((b) => b.text)), pages = old.filter((b) => b.k === 'p').map((b) => b.page);
+  let i = 0;
+  return number(draft.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean).map((t) => {
+    const page = pages[Math.min(i, pages.length - 1)] || 1;
+    if (heads.has(t)) return ['h', page, t];
+    i += 1;
+    return ['p', page, t];
+  }));
+}
+
+function figure(t) {
+  const m = t.match(/\$\d(?:[\d,]*\d)?(?:\.\d+)?|\d+(?:\.\d+)?%|\u2212?\d+ \u00b0C|\b\d+ (?:hours|days|months)\b|\b(?:two|three|four|five|six|eight|ten) (?:hours|days|months)\b/);
+  return m ? m[0].charAt(0).toUpperCase() + m[0].slice(1) : '';
+}
+
+function topbar(c, left, dark) {
+  const open = c.state.open, flip = (k) => (ev) => c.setState({ open: open === k ? '' : k, instant: ev.detail === 0 ? 'yes' : 'no' }), is = (k) => (open === k ? 'yes' : 'no');
+  return {
+    left, leftText: left === 0 ? 'AI back at 07:00' : 'AI answers left', quotaText: left + ' free AI answers left today', ticks: Array.from({ length: 20 }, (_, i) => ({ o: i < Math.ceil(left / 2) ? 1 : 0.3 })), barHover: dark ? 'h-deep' : 'h-ice', instant: c.state.instant || 'no',
+    quotaOpen: open === 'quota', quotaPop: is('quota'), toggleQuota: flip('quota'), accountOpen: open === 'account', accountPop: is('account'), toggleAccount: flip('account'), exportOpen: open === 'export', exportPop: is('export'), toggleExport: flip('export'),
+    closePop: (ev) => { if (!ev.currentTarget.contains(ev.relatedTarget)) c.setState({ open: '' }); }, escPop: (ev) => { if (ev.key === 'Escape') c.setState({ open: '', instant: 'yes' }); }
+  };
+}
+
+const PARAS = number(DOC).filter((b) => b.k === 'p');
+const FIELDS = {
+  item: [['unit', 'Unit', 'Text'], ['type', 'Type', 'Text'], ['place', 'Location', 'Text'], ['alarm', 'Alarm', 'Text'], ['every', 'Serviced', 'Text'], ['first', 'First visit', 'Date'], ['fee', 'Annual fee', 'Money']],
+  doc: [['who', 'Contractor', 'Text'], ['cust', 'Customer', 'Text'], ['start', 'Start date', 'Date'], ['len', 'Length', 'Text'], ['notice', 'Notice', 'Text'], ['total', 'Annual fee', 'Money']]
+};
+const F = (list) => list.map(([id, name, type]) => ({ id, name, type }));
+const ok = (text, n) => ({ text, n, status: 'ok' });
+const unit = (n, u, type, place, alarm, every, first, fee) => ({ id: u, n, v: { unit: ok(u, n), type: ok(type, n), place: ok(place, n), alarm: ok(alarm, n), every: ok(every, n), first: first ? ok(first, n) : { text: '', n, status: 'none' }, fee: ok(fee, n) } });
+const DATA = {
+  item: () => { const r = [unit(20, 'F-01', 'walk-in freezer', 'loading bay', '\u221215 \u00b0C', 'every 3 months', '8 February 2027', '$1,940'), unit(21, 'F-02', 'walk-in freezer', 'main store', '\u221215 \u00b0C', 'every 3 months', '8 February 2027', '$1,940'), unit(22, 'C-01', 'walk-in chiller', 'main store', '7 \u00b0C', 'every 6 months', '15 February 2027', '$1,180'), unit(23, 'C-02', 'walk-in chiller', 'dispatch', '7 \u00b0C', 'every 6 months', '15 February 2027', '$1,180'), unit(24, 'B-01', 'blast chiller', 'bakery floor', '5 \u00b0C', 'every 4 months', '22 February 2027', '$1,460'), unit(25, 'D-01', 'display chiller', 'shop counter', '7 \u00b0C', 'every 12 months', '', '$640')]; r[3].v.fee = { text: '$1,810', n: 23, status: 'differs', fix: '$1,180' }; return r; },
+  doc: () => [{ id: 'doc', n: 1, v: { who: ok('Northmoor Refrigeration Services', 1), cust: ok('Pell Street Bakery Supplies', 1), start: ok('1 February 2027', 2), len: ok('24 months', 2), notice: ok('90 days', 17), total: ok('$8,340', 10) } }]
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const before = props && props.start === 'before first run';
+    this.state = { shape: 'item', item: 'refrigeration unit', fields: { item: F(FIELDS.item), doc: F(FIELDS.doc) }, data: { item: before ? null : DATA.item(), doc: null }, busy: false, only: false, pick: ['C-02', 'fee'], draft: '$1,810', quota: 31, open: '', instant: 'no', fresh: false, canUndo: false, toast: false, toastText: 'Rows copied', dirty: false };
+    this.next = 1;
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.start !== this.props.start) this.setState({ shape: 'item', data: { item: this.props.start === 'before first run' ? null : DATA.item(), doc: null }, pick: ['C-02', 'fee'], draft: '$1,810', dirty: false });
+  }
+  componentWillUnmount() { clearTimeout(this.rt); clearTimeout(this.tt); }
+  say(text, undo) { clearTimeout(this.tt); this.undoFn = undo; this.setState({ toast: true, toastText: text, canUndo: !!undo, open: '' }); this.tt = setTimeout(() => this.setState({ toast: false }), undo ? 8000 : 4000); }
+  setFields(fn, dirty) { this.setState((s) => ({ fields: { ...s.fields, [s.shape]: fn(s.fields[s.shape]) }, dirty: dirty || s.dirty })); }
+  run() {
+    const shape = this.state.shape;
+    this.setState({ busy: true, open: '' });
+    this.rt = setTimeout(() => {
+      const rows = DATA[shape](), pick = shape === 'item' ? ['C-02', 'fee'] : ['doc', 'notice'];
+      this.setState((s) => {
+        s.fields[shape].forEach((f) => rows.forEach((r) => { const was = (s.data[shape] || []).find((o) => o.id === r.id), mine = was && was.v[f.id] && was.v[f.id].mine; if (mine) r.v[f.id] = was.v[f.id]; else if (!r.v[f.id]) r.v[f.id] = { text: '', n: r.n, status: 'none' }; }));
+        const has = s.fields[shape].some((f) => f.id === pick[1]), id = has ? pick[1] : s.fields[shape][0].id;
+        return { busy: false, fresh: true, dirty: false, only: false, data: { ...s.data, [shape]: rows }, pick: [pick[0], id], draft: rows.find((r) => r.id === pick[0]).v[id].text, quota: Math.max(0, s.quota - 2) };
+      });
+    }, 1600);
+  }
+  settle(text) {
+    const [rid, fid] = this.state.pick;
+    this.setState((s) => ({ draft: text, data: { ...s.data, [s.shape]: s.data[s.shape].map((r) => (r.id === rid ? { ...r, v: { ...r.v, [fid]: { ...r.v[fid], text, status: 'ok', mine: true, fix: '' } } } : r)) } }));
+  }
+  renderVals() {
+    const s = this.state, fields = s.fields[s.shape], data = s.data[s.shape], item = s.shape === 'item';
+    const get = (r, f) => r.v[f.id] || { text: '', n: r.n, status: 'new' };
+    const bad = (c) => c.status === 'differs' || c.status === 'none';
+    const all = data || [], open = all.reduce((a, r) => a + fields.filter((f) => bad(get(r, f))).length, 0);
+    const shown = all.filter((r) => !s.only || fields.some((f) => bad(get(r, f))));
+    const rows = shown.map((r) => ({ id: r.id, cells: fields.map((f) => {
+      const c = get(r, f), on = s.pick[0] === r.id && s.pick[1] === f.id, text = c.status === 'new' ? 'Extract again' : c.text || (c.status === 'none' ? 'Not stated' : 'Left blank');
+      return { text, flag: bad(c), on, edge: on ? '#1427EB' : 'transparent', bg: bad(c) ? '#FFD0BC' : on ? '#DCE7FF' : 'transparent', ink: c.text || bad(c) ? '#0A0F3D' : '#4A5280', weight: bad(c) ? 700 : 400, face: c.text ? "Literata, Georgia, 'Times New Roman', serif" : "'Special Gothic', 'Segoe UI', system-ui, sans-serif",
+        label: r.id + ', ' + f.name + ': ' + text + (bad(c) ? ', to check' : ''), pick: () => this.setState({ pick: [r.id, f.id], draft: c.text }) };
+    }) }));
+    const pr = all.find((r) => r.id === s.pick[0]), pf = fields.find((f) => f.id === s.pick[1]), pc = pr && pf ? get(pr, pf) : null;
+    let pick = { n: 0, sec: '', page: 1, before: '', mark: '', after: '', title: '', value: '', flag: false, why: '', hasFix: false, fixText: '', keepText: 'Save value', block: '#B4CBFF', size: '40px' };
+    if (pc) {
+      const p = PARAS[pc.n - 1], find = pc.fix || pc.text || (pc.status === 'none' && pf.id === 'first' ? 'first visit to be agreed' : ''), at = find ? p.text.indexOf(find) : -1;
+      pick = { n: p.n, sec: p.sec, page: p.page, before: at < 0 ? p.text : p.text.slice(0, at), mark: at < 0 ? '' : p.text.slice(at, at + find.length), after: at < 0 ? '' : p.text.slice(at + find.length),
+        title: (item ? pr.id + ', ' : '') + (pf.name || 'New field'), value: s.draft, flag: bad(pc), hasFix: pc.status === 'differs', fixText: 'Use ' + pc.fix, block: bad(pc) ? '#FF7138' : '#B4CBFF', shown: pc.text || (bad(pc) ? 'Not stated' : 'Blank'), size: Math.max(26, Math.min(80, Math.floor(430 / Math.max(5, (pc.text || 'Not stated').length)))) + 'px',
+        why: pc.status === 'differs' ? 'The AI wrote ' + pc.text + ', which is not in the text.' : pc.status === 'none' ? 'The document gives no value. Type one or leave it blank.' : pc.mine ? 'You settled this value.' : pc.status === 'new' ? 'Extract again to fill this field.' : 'Found word for word in paragraph ' + p.n + '.',
+        keepText: pc.status === 'differs' ? 'Keep ' + (s.draft || 'blank') : pc.status === 'none' && !s.draft ? 'Leave blank' : 'Save value' };
+    }
+    const next = all.flatMap((r) => fields.filter((f) => bad(get(r, f))).map((f) => [r, f]))[0];
+    pick.hasNext = !pick.flag && !!next;
+    const cannot = s.busy || !fields.length || s.quota < 2, n = fields.length;
+    return {
+      isItem: item, isDoc: !item, setItem: () => this.swap('item'), setDoc: () => this.swap('doc'), item: s.item, onItem: (ev) => this.setState({ item: ev.target.value, dirty: true }),
+      itemBg: item ? '#FFFFFF' : 'transparent', itemInk: item ? '#0A0F3D' : '#FFFFFF', docBg: item ? 'transparent' : '#FFFFFF', docInk: item ? '#FFFFFF' : '#0A0F3D',
+      fields: fields.map((f) => ({ ...f, nameLabel: 'Field name', typeLabel: 'Type of ' + (f.name || 'new field'), removeLabel: 'Remove field ' + f.name,
+        rename: (ev) => { const v = ev.target.value; this.setFields((l) => l.map((x) => (x.id === f.id ? { ...x, name: v } : x))); }, retype: (ev) => { const v = ev.target.value; this.setFields((l) => l.map((x) => (x.id === f.id ? { ...x, type: v } : x)), true); }, remove: () => { const keep = s.fields; this.setFields((l) => l.filter((x) => x.id !== f.id)); this.say((f.name || 'New field') + ' removed', () => this.setState({ fields: keep })); } })),
+      addField: () => { const id = 'new' + this.next++; this.setFields((l) => [...l, { id, name: '', type: 'Text' }], true); }, fieldCount: n,
+      run: () => this.run(), cannotRun: cannot, runBg: cannot ? 'transparent' : '#FFFFFF', runInk: cannot ? '#DCE7FF' : '#0A0F3D', runText: s.busy ? 'Extracting' : (data ? 'Extract again' : 'Extract ' + n + (n === 1 ? ' field' : ' fields')),
+      runNote: s.quota < 2 ? 'Free AI answers are used up until 07:00.' : s.dirty && data ? 'Fields changed since the last run. Uses about 2 AI answers.' : 'Uses about 2 AI answers.' + (data ? ' Checked values stay.' : ''),
+      isEmpty: !data && !s.busy, isBusy: s.busy, hasResults: !!data && !s.busy, summary: s.busy ? 'Extracting' : !data ? 'Nothing extracted yet' : all.length + (all.length === 1 ? ' row' : ' rows') + ', ' + all.length * n + ' values, ' + (open ? open + ' to check' : 'all checked'),
+      onlyCheck: s.only, toggleOnly: () => this.setState({ only: !s.only }), noneToCheck: s.only && !shown.length, heads: fields.map((f) => ({ name: f.name || 'New field' })), rows, tableMin: n * 128 + 'px',
+      hasPick: !!pc, pick, goNext: () => this.setState({ pick: [next[0].id, next[1].id], draft: get(next[0], next[1]).text }), onValue: (ev) => this.setState({ draft: ev.target.value }), useFix: () => this.settle(pc.fix), keep: (ev) => { ev.preventDefault(); this.settle(s.draft.trim()); },
+      ...topbar(this, s.quota < 2 ? 0 : s.quota, true), good: all.length * n - open, ofAll: 'of ' + all.length * n + ' values', dots: all.flatMap((r) => fields.map((f) => { const c = get(r, f), on = s.pick[0] === r.id && s.pick[1] === f.id; return { bg: bad(c) ? '#FF7138' : c.status === 'new' ? '#0E1BB0' : on ? '#FFFFFF' : '#8FAEFF', r: bad(c) ? '50%' : '3px' }; })), dotCols: 'repeat(' + Math.max(1, n) + ', 1fr)', arrive: s.fresh ? 'enter' : '', canUndo: s.canUndo, undo: () => { if (this.undoFn) this.undoFn(); this.undoFn = null; this.setState({ toast: false }); },
+      hasOpen: open > 0, openText: open === 1 ? '1 value still needs a check.' : open + ' values still need a check.',
+      saveCsv: () => this.say('Cold store maintenance agreement.csv downloaded'), saveJson: () => this.say('Cold store maintenance agreement.json downloaded'),
+      copyRows: () => { const t = [fields.map((f) => f.name).join('\t'), ...all.map((r) => fields.map((f) => get(r, f).text).join('\t'))].join('\n'); try { navigator.clipboard.writeText(t).catch(() => {}); } catch (err) { /* clipboard is blocked in some previews */ } this.say(all.length + (all.length === 1 ? ' row copied' : ' rows copied')); },
+      toastOpen: s.toast ? 'yes' : 'no', toastText: s.toastText
+    };
+  }
+  swap(shape) { const d = this.state.data[shape], pick = shape === 'item' ? ['C-02', 'fee'] : ['doc', 'notice'], r = d && d.find((x) => x.id === pick[0]); this.setState({ shape, fresh: false, only: false, dirty: false, pick, draft: r && r.v[pick[1]] ? r.v[pick[1]].text : '' }); }
+}
+</script>
+</body>
+</html>

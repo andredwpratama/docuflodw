@@ -1,0 +1,165 @@
+{
+  "note": "Expected results of the citation rule in docs/rules.md, against document.json. The prototype has no AI reply to verify, so these were computed with a small reference implementation. citations are paragraph.sentence, sentences 0-based.",
+  "cases": [
+    {
+      "name": "valid reply",
+      "send": [
+        11,
+        18
+      ],
+      "reply": {
+        "found": true,
+        "short": "1.5%",
+        "sentences": [
+          {
+            "text": "Invoices are due within 30 days.",
+            "paragraph": 11,
+            "sentence": 0
+          },
+          {
+            "text": "After that, interest of 1.5% a month applies.",
+            "paragraph": 11,
+            "sentence": 1
+          }
+        ]
+      },
+      "expected": {
+        "status": "done",
+        "short": "1.5%",
+        "citations": [
+          "11.0",
+          "11.1"
+        ],
+        "charged": true
+      }
+    },
+    {
+      "name": "cites a paragraph that was not sent",
+      "send": [
+        11,
+        18
+      ],
+      "reply": {
+        "found": true,
+        "short": "1.5%",
+        "sentences": [
+          {
+            "text": "Interest of 1.5% a month applies.",
+            "paragraph": 11,
+            "sentence": 1
+          },
+          {
+            "text": "The annual fee is $8,340.",
+            "paragraph": 10,
+            "sentence": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "done",
+        "short": "1.5%",
+        "citations": [
+          "11.1"
+        ],
+        "charged": true
+      }
+    },
+    {
+      "name": "sentence index does not exist",
+      "send": [
+        17,
+        18,
+        19
+      ],
+      "reply": {
+        "found": true,
+        "short": "90 days",
+        "sentences": [
+          {
+            "text": "Give 90 days’ notice.",
+            "paragraph": 17,
+            "sentence": 5
+          }
+        ]
+      },
+      "expected": {
+        "status": "failed",
+        "short": "",
+        "citations": [],
+        "charged": false
+      }
+    },
+    {
+      "name": "short value is not in the cited paragraph",
+      "send": [
+        15
+      ],
+      "reply": {
+        "found": true,
+        "short": "$25,000",
+        "sentences": [
+          {
+            "text": "Up to $20,000 for each event.",
+            "paragraph": 15,
+            "sentence": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "done",
+        "short": "$20,000",
+        "citations": [
+          "15.0"
+        ],
+        "charged": true
+      }
+    },
+    {
+      "name": "short value and no figure in the text",
+      "send": [
+        19,
+        17,
+        18
+      ],
+      "reply": {
+        "found": true,
+        "short": "Free",
+        "sentences": [
+          {
+            "text": "Fees already invoiced are not refunded.",
+            "paragraph": 19,
+            "sentence": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "done",
+        "short": "",
+        "citations": [
+          "19.0"
+        ],
+        "charged": true
+      }
+    },
+    {
+      "name": "not found",
+      "send": [
+        16,
+        9,
+        18,
+        7
+      ],
+      "reply": {
+        "found": false,
+        "short": "",
+        "sentences": []
+      },
+      "expected": {
+        "status": "missing",
+        "short": "",
+        "citations": [],
+        "charged": true
+      }
+    }
+  ]
+}

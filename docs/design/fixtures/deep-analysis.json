@@ -1,0 +1,251 @@
+{
+  "note": "send: paragraphs the ranking selects for the AI (real logic). sampleReply: hand-written answers shown on the canvas, usable as stubbed AI replies. They are not model output, and their paragraphs were chosen by hand, so they may differ from send.",
+  "retrieval": [
+    {
+      "question": "What does an emergency call-out cost?",
+      "send": [
+        8,
+        9,
+        6,
+        18
+      ]
+    },
+    {
+      "question": "Who pays if stock is lost?",
+      "send": [
+        15
+      ]
+    },
+    {
+      "question": "How much can the fees rise?",
+      "send": [
+        13,
+        6,
+        19,
+        10
+      ]
+    },
+    {
+      "question": "What is the late payment interest?",
+      "send": [
+        11,
+        18,
+        10,
+        12
+      ]
+    },
+    {
+      "question": "How long are temperature logs kept?",
+      "send": [
+        16,
+        26,
+        6,
+        5
+      ]
+    },
+    {
+      "question": "What parts are charged?",
+      "send": [
+        12,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "question": "annual fee F-02",
+      "send": [
+        21,
+        10,
+        25,
+        23
+      ]
+    },
+    {
+      "question": "Can we cancel?",
+      "send": [
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "question": "How do we end this agreement early?",
+      "send": [
+        19,
+        17,
+        18
+      ]
+    },
+    {
+      "question": "What happens if we pay late?",
+      "send": [
+        11,
+        18
+      ]
+    },
+    {
+      "question": "Does the contractor have insurance?",
+      "send": [
+        16,
+        9,
+        18,
+        7
+      ]
+    },
+    {
+      "question": "When does the engineer arrive?",
+      "send": [
+        4,
+        18,
+        7
+      ]
+    },
+    {
+      "question": "How much notice do we have to give?",
+      "send": [
+        4,
+        17
+      ]
+    },
+    {
+      "question": "Who is the customer?",
+      "send": [
+        16,
+        6,
+        19,
+        18
+      ]
+    },
+    {
+      "question": "What is it?",
+      "send": []
+    },
+    {
+      "question": "kapan perjanjian berakhir?",
+      "send": []
+    }
+  ],
+  "sampleReplies": [
+    {
+      "question": "How do we end this agreement early?",
+      "short": "90 days",
+      "sentences": [
+        {
+          "text": "Give 90 days’ written notice.",
+          "paragraph": 17,
+          "sentence": 0
+        },
+        {
+          "text": "During the first 12 months, that notice only takes effect once the 12 months are over.",
+          "paragraph": 17,
+          "sentence": 1
+        },
+        {
+          "text": "You can end it at once if the contractor misses two planned visits in a row or is late for an emergency call-out.",
+          "paragraph": 18,
+          "sentence": 0
+        }
+      ],
+      "paragraphsShownAsRead": [
+        17,
+        18,
+        19,
+        2
+      ]
+    },
+    {
+      "question": "What does an emergency call-out cost?",
+      "short": "$185",
+      "sentences": [
+        {
+          "text": "A call-out costs $185, including the first hour on site.",
+          "paragraph": 8,
+          "sentence": 0
+        },
+        {
+          "text": "After that it is $92 an hour, charged in half-hour steps.",
+          "paragraph": 8,
+          "sentence": 1
+        },
+        {
+          "text": "It is free if the fault is in a part they fitted in the previous 90 days.",
+          "paragraph": 9,
+          "sentence": 0
+        }
+      ],
+      "paragraphsShownAsRead": [
+        8,
+        9,
+        6,
+        7
+      ]
+    },
+    {
+      "question": "What happens if we pay late?",
+      "short": "1.5%",
+      "sentences": [
+        {
+          "text": "Invoices are due within 30 days.",
+          "paragraph": 11,
+          "sentence": 0
+        },
+        {
+          "text": "After that, interest of 1.5% a month applies to the overdue amount.",
+          "paragraph": 11,
+          "sentence": 1
+        }
+      ],
+      "paragraphsShownAsRead": [
+        11,
+        10,
+        13,
+        12
+      ]
+    },
+    {
+      "question": "Who pays if stock is lost?",
+      "short": "$20,000",
+      "sentences": [
+        {
+          "text": "The contractor covers stock lost through its own faulty work, up to $20,000 for each event.",
+          "paragraph": 15,
+          "sentence": 0
+        },
+        {
+          "text": "It does not cover stock lost in a power cut.",
+          "paragraph": 15,
+          "sentence": 1
+        }
+      ],
+      "paragraphsShownAsRead": [
+        15,
+        14,
+        9,
+        6
+      ]
+    },
+    {
+      "question": "How much can the fees rise?",
+      "short": "4%",
+      "sentences": [
+        {
+          "text": "Fees can rise once a year, on 1 February, by at most 4%.",
+          "paragraph": 13,
+          "sentence": 0
+        },
+        {
+          "text": "You must be told at least 60 days beforehand.",
+          "paragraph": 13,
+          "sentence": 1
+        }
+      ],
+      "paragraphsShownAsRead": [
+        13,
+        10,
+        12,
+        5
+      ]
+    }
+  ]
+}

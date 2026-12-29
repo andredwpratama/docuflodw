@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Document library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wght@400..700&family=Special+Gothic+Expanded+One&family=Literata:opsz,wght@7..72,400..700&display=swap">
+<style>
+body{margin:0;background:#1427EB}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:#FF7138;color:#0A0F3D}::placeholder{color:#4A5280;opacity:1}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+input,textarea{caret-color:#1427EB}button{cursor:pointer}button:disabled{cursor:not-allowed}
+a{color:inherit}a:hover{color:inherit}
+:focus-visible{outline:3px solid #0A0F3D;outline-offset:2px}.onblue :focus-visible,.onblue:focus-visible{outline-color:#FFFFFF}.sheetface :focus-visible{outline-color:#1427EB}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.press{transition:transform 140ms cubic-bezier(0.23,1,0.32,1),background-color 120ms ease,color 120ms ease}
+.press:active:not(:disabled){transform:scale(0.97)}
+.pop{opacity:0;visibility:hidden;transform:scale(0.96);transition:opacity 100ms ease,transform 100ms cubic-bezier(0.23,1,0.32,1),visibility 0s 100ms}
+.pop[data-open="yes"]{opacity:1;visibility:visible;transform:none;transition:opacity 160ms cubic-bezier(0.23,1,0.32,1),transform 160ms cubic-bezier(0.23,1,0.32,1),visibility 0s}
+.pop[data-instant="yes"]{transition:none!important}
+.toast{opacity:0;visibility:hidden;transform:translateY(100%);transition:opacity 200ms ease,transform 200ms ease,visibility 0s 200ms}
+.toast[data-open="yes"]{opacity:1;visibility:visible;transform:none;transition:opacity 400ms ease,transform 400ms ease,visibility 0s}
+.enter{transition:opacity 200ms cubic-bezier(0.23,1,0.32,1),transform 200ms cubic-bezier(0.23,1,0.32,1)}
+.flow{animation:flow 280ms cubic-bezier(0.77,0,0.175,1)}@keyframes flow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes fade{from{opacity:0}}
+@starting-style{.enter{opacity:0;transform:translateY(8px)}}
+.spin{animation:spin 700ms linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+@media (hover:hover) and (pointer:fine){.h-ice:hover:not(:disabled){background-color:#DCE7FF!important}.h-deep:hover:not(:disabled){background-color:#0E1BB0!important}.h-ink:hover:not(:disabled){background-color:#0A0F3D!important;color:#FFFFFF!important}}
+@media (prefers-reduced-motion:reduce){.flow{animation:fade 160ms ease}.press,.pop,.toast,.enter{transition-property:opacity,background-color,color,visibility}.press:active:not(:disabled),.pop,.toast{transform:none}.spin{animation:none}@starting-style{.enter{transform:none}}}
+.lift{transition:transform 180ms cubic-bezier(0.23,1,0.32,1)}
+.shelf{scrollbar-width:thin;scrollbar-color:#B4CBFF transparent}
+@media (hover:hover) and (pointer:fine){.folder:hover .lift{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.lift{transition:none}.folder:hover .lift{transform:none}}
+@media (max-width:1080px){.shell{height:auto!important;overflow:visible!important}.cols{flex:none!important;flex-direction:column!important}.shelf{flex:none!important;padding-right:32px!important}.adder{flex:none!important;border-radius:28px 28px 0 0!important}.grid{grid-template-columns:1fr 1fr!important}}
+</style>
+</helmet>
+<div class="shell" style="position: relative; height: 100vh; min-height: 860px; overflow: hidden; display: flex; flex-direction: column; font-family: 'Special Gothic', 'Segoe UI', system-ui, sans-serif; font-size: 16px; line-height: 1.5; color: #0A0F3D; background: #DCE7FF">
+<header class="sheetface" style="flex: none; position: relative; z-index: 8; min-height: 80px; padding: 0 48px 0 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; color: #0A0F3D">
+<span style="flex: 1 1 300px; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 3h15l5 5v23H4z" fill="currentColor"></path><path d="M4 14h20c4 0 3 6 10 6v8c-8 0-6-7-10-7H4z" fill="#FF7138"></path></svg>DocuFlow</span>
+<nav aria-label="Main" style="display: flex; gap: 4px; padding: 5px; border-radius: 16px; background: #FFFFFF">
+<a aria-current="page" href="Library.dc.html" style="min-height: 44px; padding: 0 22px; display: flex; align-items: center; border-radius: 12px; background: #1427EB; color: #FFFFFF; font-weight: 700; text-decoration: none">Library</a>
+<a class="press" href="Main.dc.html" style="min-height: 44px; padding: 0 22px; display: flex; align-items: center; border-radius: 12px; text-decoration: none">Ask</a>
+<a class="press" href="Extract.dc.html" style="min-height: 44px; padding: 0 22px; display: flex; align-items: center; border-radius: 12px; text-decoration: none">Extract</a>
+</nav>
+<div style="flex: 1 1 300px; display: flex; align-items: center; justify-content: flex-end; gap: 8px">
+<div onBlur="{{ closePop }}" onKeyDown="{{ escPop }}" style="position: relative">
+<button class="press {{ barHover }}" type="button" onClick="{{ toggleQuota }}" aria-expanded="{{ quotaOpen }}" aria-controls="quota-pop" aria-label="{{ quotaText }}" style="min-height: 48px; padding: 0 12px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 12px; background: transparent"><span style="font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 24px">{{ left }}</span><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 5px"><span style="font-size: 13px; line-height: 1">{{ leftText }}</span><span aria-hidden="true" style="display: flex; gap: 2px"><sc-for list="{{ ticks }}" as="t" hint-placeholder-count="20"><span style="width: 4px; height: 10px; border-radius: 1px; background: currentColor; opacity: {{ t.o }}"></span></sc-for></span></span></button>
+<div id="quota-pop" class="pop" data-open="{{ quotaPop }}" data-instant="{{ instant }}" style="position: absolute; z-index: 9; right: 0; top: 56px; width: 320px; padding: 24px; border-radius: 18px; background: #FFFFFF; color: #0A0F3D; transform-origin: 70% 0; box-shadow: 0 24px 60px rgba(10, 15, 61, 0.35)">
+<p style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Free AI answers, back at 07:00</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A5280">Deep analysis and Extract use them. Fast scan never does, so you can always search a document.</p>
+</div>
+</div>
+<div onBlur="{{ closePop }}" onKeyDown="{{ escPop }}" style="position: relative">
+<button class="press {{ barHover }}" type="button" onClick="{{ toggleAccount }}" aria-expanded="{{ accountOpen }}" aria-controls="account-pop" style="min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; font-size: 16px">Account</button>
+<div id="account-pop" class="pop" data-open="{{ accountPop }}" data-instant="{{ instant }}" style="position: absolute; z-index: 9; right: 0; top: 56px; width: 230px; padding: 10px; display: flex; flex-direction: column; border-radius: 18px; background: #FFFFFF; color: #0A0F3D; transform-origin: 85% 0; box-shadow: 0 24px 60px rgba(10, 15, 61, 0.35)">
+<p style="margin: 0; padding: 8px 12px; font-size: 14px; color: #4A5280">Signed in with Google</p>
+<a class="h-ice" href="#security" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; border-radius: 10px; text-decoration: none">Security</a>
+<a class="h-ice" href="#privacy" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; border-radius: 10px; text-decoration: none">Privacy</a>
+<a class="h-ice" href="Start.dc.html" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; border-radius: 10px; text-decoration: none">Sign out</a>
+</div>
+</div>
+</div>
+</header>
+<main class="cols sheetface" style="flex: 1; min-height: 0; display: flex; gap: 40px">
+<section class="shelf" aria-label="Documents" style="flex: 1 1 0; min-width: 0; overflow-y: auto; padding: 12px 0 40px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px">
+<h1 style="margin: 0; font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 64px; font-weight: 400; line-height: 1; letter-spacing: -0.035em">{{ count }}</h1>
+<label style="flex: 0 1 300px; display: flex; flex-direction: column; gap: 4px; font-size: 14px">Search names and opening lines<input type="search" value="{{ query }}" onChange="{{ onQuery }}" id="search" style="width: 100%; height: 48px; padding: 0 16px; border: 2px solid #6D78B5; border-radius: 14px; background: #FFFFFF; font-size: 16px"></label>
+</div>
+<sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+<div class="grid" style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(204px, 1fr); gap: 20px">
+<sc-for list="{{ lead }}" as="d" hint-placeholder-count="1">
+<article class="folder" style="grid-column: span 2; grid-row: span 2; position: relative; min-height: 428px; display: flex; flex-direction: column; justify-content: flex-end">
+<div aria-hidden="true" style="position: absolute; inset: 34px 0 0 0; border-radius: 22px; background: #0E1BB0"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 10px; width: 190px; height: 60px; border-radius: 18px 18px 0 0; background: #0E1BB0"></div>
+<div class="lift" aria-hidden="true" style="position: absolute; left: 40px; right: 40px; top: 0; height: 320px"><div style="position: absolute; inset: 14px 6px 0 -6px; border-radius: 4px; background: #B4CBFF; transform: rotate(2.6deg)"></div><div style="position: absolute; inset: 0; padding: 26px 0 0; border-radius: 4px; background: #FFFFFF; transform: rotate(-1.6deg); font-family: Literata, Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 1.55; box-shadow: 0 10px 34px rgba(10, 15, 61, 0.3)"><p style="margin: 0; padding: 0 34px 10px">{{ d.opening }}</p><sc-if value="{{ d.marked }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding: 9px 34px; background: #FF7138">Either party may end the agreement by giving 90 days’ written notice.</p><p style="margin: 0; padding: 9px 34px; background: #FFD0BC">The customer may end the agreement at once if the contractor misses two planned visits in a row.</p></sc-if></div></div>
+<div style="position: relative; padding: 24px 28px 26px; display: flex; flex-direction: column; gap: 16px; border-radius: 8px 22px 22px 22px; background: #1427EB; color: #FFFFFF; box-shadow: 0 -10px 30px rgba(10, 15, 61, 0.28)" class="onblue">
+<div><h2 style="margin: 0; font-family: Literata, Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 700; line-height: 1.15"><a href="Main.dc.html" style="text-decoration: none">{{ d.name }}</a></h2>
+<p style="margin: 4px 0 0; font-size: 15px; color: #DCE7FF">{{ d.kind }}. Opened {{ d.when }}</p></div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<p style="margin: 0; display: flex; align-items: baseline; gap: 8px 10px"><span style="font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 56px; line-height: 0.9">{{ d.asked }}</span><span style="padding-right: 16px">{{ d.askWord }}</span><span style="font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 56px; line-height: 0.9">{{ d.rows }}</span><span>{{ d.rowWord }}</span></p>
+<div style="display: flex; gap: 8px"><button class="press h-deep" type="button" onClick="{{ d.remove }}" aria-label="{{ d.removeLabel }}" style="min-height: 48px; padding: 0 14px; border: 0; border-radius: 14px; background: transparent; font-weight: 600">Remove</button><a class="press h-deep" href="Extract.dc.html" aria-label="{{ d.extractLabel }}" style="min-height: 48px; padding: 0 18px; display: flex; align-items: center; border: 2px solid #FFFFFF; border-radius: 14px; font-weight: 600; text-decoration: none">Extract</a><a class="press h-ink" href="Main.dc.html" style="min-height: 48px; padding: 0 26px; display: flex; align-items: center; border-radius: 14px; background: #FFFFFF; color: #0A0F3D; font-weight: 700; text-decoration: none">Ask</a></div>
+</div>
+</div>
+</article>
+</sc-for>
+<sc-for list="{{ rest }}" as="d" hint-placeholder-count="5">
+<article class="folder" style="position: relative; min-width: 0; min-height: 204px; display: flex; flex-direction: column; justify-content: flex-end">
+<div aria-hidden="true" style="position: absolute; inset: 20px 0 0 0; border-radius: 16px; background: #8FAEFF"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 6px; width: 96px; height: 34px; border-radius: 12px 12px 0 0; background: #8FAEFF"></div>
+<div class="lift" aria-hidden="true" style="position: absolute; left: 18px; right: 18px; top: 0; height: 120px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; border-radius: 3px; background: #FFFFFF; transform-origin: 50% 100%; rotate: {{ d.tilt }}; box-shadow: 0 6px 18px rgba(10, 15, 61, 0.22)"><sc-for list="{{ d.lines }}" as="l" hint-placeholder-count="6"><span style="width: {{ l.w }}; height: 5px; border-radius: 1px; background: {{ l.bg }}"></span></sc-for></div>
+<div style="position: relative; padding: 14px 8px 8px 18px; border-radius: 6px 16px 16px 16px; background: #B4CBFF; box-shadow: 0 -6px 18px rgba(10, 15, 61, 0.16)">
+<h2 style="margin: 0; font-family: Literata, Georgia, 'Times New Roman', serif; font-size: 18px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><a href="Main.dc.html" style="text-decoration: none">{{ d.name }}</a></h2>
+<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.4">{{ d.kind }}</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 4px"><span style="font-size: 14px">{{ d.opened }}</span><span style="display: flex"><a class="press h-ice" href="Extract.dc.html" aria-label="{{ d.extractLabel }}" style="min-height: 44px; padding: 0 10px; display: flex; align-items: center; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none">Extract</a><button class="press h-ice" type="button" onClick="{{ d.remove }}" aria-label="{{ d.removeLabel }}" style="min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; font-size: 15px; font-weight: 700">Remove</button></span></div>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px"><p style="margin: 0; font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 56px; line-height: 1.02; letter-spacing: -0.03em">No folder has that</p><p style="margin: 0; font-size: 18px">Search looks at names and opening lines, not the whole text.</p><button class="press h-ink" type="button" onClick="{{ clearQuery }}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; background: #1427EB; color: #FFFFFF; font-weight: 700">Clear search</button></div>
+</sc-if>
+</section>
+<section class="adder onblue" aria-label="Add a document" style="flex: 0 0 412px; min-height: 0; overflow-y: auto; padding: 36px 40px 32px; display: flex; flex-direction: column; gap: 20px; border-radius: 36px 0 0 0; background: #0A0F3D; color: #FFFFFF">
+<h2 style="margin: 0; font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 40px; font-weight: 400; line-height: 1.02; letter-spacing: -0.02em">Add a document</h2>
+<fieldset style="margin: 0; padding: 4px; border: 0; display: grid; grid-template-columns: 1fr 1fr; border-radius: 16px; background: #1D2560"><legend class="sr">Where the text comes from</legend>
+<label style="min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; border-radius: 12px; background: {{ pasteBg }}; color: {{ pasteInk }}; font-weight: 600; cursor: pointer"><input type="radio" name="how" checked="{{ isPaste }}" onChange="{{ setPaste }}" style="width: 18px; height: 18px; margin: 0; accent-color: #1427EB">Paste text</label>
+<label style="min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; border-radius: 12px; background: {{ pdfBg }}; color: {{ pdfInk }}; font-weight: 600; cursor: pointer"><input type="radio" name="how" checked="{{ isPdf }}" onChange="{{ setPdf }}" style="width: 18px; height: 18px; margin: 0; accent-color: #1427EB">Upload PDF</label></fieldset>
+<sc-if value="{{ isPaste }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ addPasted }}" class="sheetface" style="flex: 1; min-height: 380px; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; flex: 1; display: flex; color: #0A0F3D"><div aria-hidden="true" style="position: absolute; inset: 6px 0; border-radius: 4px; background: #6E8BFF; transform: rotate(2.4deg)"></div>
+<div style="position: relative; flex: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; border-radius: 4px; background: #FFFFFF; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4)">
+<label for="doc-name" style="font-size: 14px; color: #4A5280">Name</label><input id="doc-name" value="{{ name }}" onChange="{{ onName }}" placeholder="Uses the first line if empty" style="width: 100%; height: 44px; padding: 0; border: 0; border-bottom: 2px solid #6D78B5; background: transparent; font-family: Literata, Georgia, 'Times New Roman', serif; font-size: 18px; font-weight: 600">
+<label for="doc-body" style="margin-top: 10px; font-size: 14px; color: #4A5280">Text</label><textarea id="doc-body" value="{{ text }}" onChange="{{ onText }}" placeholder="Paste the document here" style="flex: 1; min-height: 140px; width: 100%; padding: 0; resize: none; border: 0; background: transparent; font-family: Literata, Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.6"></textarea>
+<p style="margin: 0; font-size: 14px; color: #4A5280">{{ textFacts }}</p>
+</div></div>
+<button class="press h-deep" type="submit" disabled="{{ noText }}" style="min-height: 56px; border: 0; border-radius: 16px; background: {{ addBg }}; color: {{ addInk }}; font-size: 18px; font-weight: 700">Add document</button>
+</form>
+</sc-if>
+<sc-if value="{{ isPdf }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 380px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<sc-if value="{{ pdfText }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 332 220" width="100%" aria-hidden="true" style="flex: none; display: block"><g transform="rotate(-5 150 110)"><path d="M70 14h132l34 34v170H70z" fill="#6E8BFF"></path></g><path d="M82 10h132l34 34v176H82z" fill="#FFFFFF"></path><path d="M214 10l34 34h-34z" fill="#B4CBFF"></path><g fill="#B4CBFF"><rect x="104" y="46" width="88" height="10" rx="2"></rect><rect x="104" y="74" width="122" height="7" rx="1"></rect><rect x="104" y="90" width="108" height="7" rx="1"></rect><rect x="104" y="162" width="118" height="7" rx="1"></rect><rect x="104" y="178" width="96" height="7" rx="1"></rect></g><path d="M40 108h252v40H40z" fill="#FF7138"></path><g fill="#0A0F3D"><rect x="104" y="117" width="118" height="7" rx="1"></rect><rect x="104" y="132" width="84" height="7" rx="1"></rect></g></svg></sc-if>
+<sc-if value="{{ pdfScanned }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 332 220" width="100%" aria-hidden="true" style="flex: none; display: block"><g transform="rotate(-5 150 110)"><path d="M70 14h132l34 34v170H70z" fill="#6E8BFF"></path></g><path d="M82 10h132l34 34v176H82z" fill="#FFFFFF"></path><path d="M214 10l34 34h-34z" fill="#B4CBFF"></path><rect x="102" y="60" width="126" height="118" rx="3" fill="#B4CBFF"></rect><circle cx="194" cy="90" r="13" fill="#FF7138"></circle><path d="M102 160l40-50 30 36 18-18 38 40v10H102z" fill="#1427EB"></path><path d="M102 178v-12l26-24 40 36z" fill="#0A0F3D"></path></svg></sc-if>
+<sc-if value="{{ pdfIdle }}" hint-placeholder-val="{{ true }}"><p style="margin: 0">Drop a PDF here or choose one. It is read in your browser and only its text is saved.</p><button class="press h-deep" type="button" onClick="{{ choosePdf }}" style="min-height: 56px; border: 0; border-radius: 16px; background: #1427EB; color: #FFFFFF; font-size: 18px; font-weight: 700">Choose PDF</button></sc-if>
+<sc-if value="{{ pdfReading }}" hint-placeholder-val="{{ false }}"><div role="status"><p style="margin: 0; font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 56px; line-height: 1">{{ page }} of 12</p><p style="margin: 4px 0 12px">pages read from Oven servicing quote.pdf</p><progress value="{{ page }}" max="12" aria-label="Pages read" style="width: 100%; height: 14px; accent-color: #FF7138"></progress></div><button class="press" type="button" onClick="{{ stopPdf }}" style="min-height: 56px; border: 2px solid #FFFFFF; border-radius: 16px; background: transparent; font-weight: 700">Stop</button></sc-if>
+<sc-if value="{{ pdfScanned }}" hint-placeholder-val="{{ false }}"><div role="alert"><p style="margin: 0 0 8px; font-family: 'Special Gothic Expanded One', 'Arial Black', sans-serif; font-size: 30px; line-height: 1.05">Only pictures inside</p><p style="margin: 0">This PDF is a scan, so there is no text to read. Export it again with text recognition, or paste the text.</p></div><div style="display: flex; gap: 8px"><button class="press h-deep" type="button" onClick="{{ setPaste }}" style="flex: 1; min-height: 56px; border: 0; border-radius: 16px; background: #1427EB; font-weight: 700">Paste text</button><button class="press" type="button" onClick="{{ choosePdf }}" style="flex: 1; min-height: 56px; border: 2px solid #FFFFFF; border-radius: 16px; background: transparent; font-weight: 700">Try another</button></div></sc-if>
+</div>
+</sc-if>
+</section>
+</main>
+<div class="toast onblue" data-open="{{ toastOpen }}" role="status" style="position: absolute; z-index: 10; left: 56px; bottom: 28px; min-height: 60px; padding: 8px 8px 8px 24px; display: flex; align-items: center; gap: 20px; border-radius: 18px; background: #0A0F3D; color: #FFFFFF; box-shadow: 0 18px 50px rgba(10, 15, 61, 0.45)"><span>{{ toastText }}</span><button class="press" type="button" onClick="{{ undo }}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 12px; background: #FFFFFF; color: #0A0F3D; font-weight: 700">Undo</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pdf":{"editor":"enum","options":["readable","scanned"],"default":"readable","section":"State"},"$preview":{"width":1440,"height":900}}'>
+function topbar(c, left, dark) {
+  const open = c.state.open, flip = (k) => (ev) => c.setState({ open: open === k ? '' : k, instant: ev.detail === 0 ? 'yes' : 'no' }), is = (k) => (open === k ? 'yes' : 'no');
+  return {
+    left, leftText: left === 0 ? 'AI back at 07:00' : 'AI answers left', quotaText: left + ' free AI answers left today', ticks: Array.from({ length: 20 }, (_, i) => ({ o: i < Math.ceil(left / 2) ? 1 : 0.3 })), barHover: dark ? 'h-deep' : 'h-ice', instant: c.state.instant || 'no',
+    quotaOpen: open === 'quota', quotaPop: is('quota'), toggleQuota: flip('quota'), accountOpen: open === 'account', accountPop: is('account'), toggleAccount: flip('account'), exportOpen: open === 'export', exportPop: is('export'), toggleExport: flip('export'),
+    closePop: (ev) => { if (!ev.currentTarget.contains(ev.relatedTarget)) c.setState({ open: '' }); }, escPop: (ev) => { if (ev.key === 'Escape') c.setState({ open: '', instant: 'yes' }); }
+  };
+}
+
+const ROWS = [
+  ['Cold store maintenance agreement', 'This agreement is made between Northmoor Refrigeration Services\u2026', 'PDF, 4 pages, 26 paragraphs', 2, 6, 'Today, 09:12'],
+  ['Harbour kiosk lease', 'The landlord lets the kiosk at the north end of the quay to the tenant\u2026', 'PDF, 11 pages, 94 paragraphs', 7, 1, 'Yesterday'],
+  ['Spring supplier quotes', 'Flour, strong white, 25 kg, price per sack delivered before 07:00\u2026', 'Pasted text, 31 paragraphs', 0, 14, '21 December'],
+  ['Fire safety inspection, unit 4', 'The inspection took place on 2 December with all alarms in service\u2026', 'PDF, 6 pages, 48 paragraphs', 3, 9, '18 December'],
+  ['Staff handbook 2026', 'Welcome. This handbook sets out how we work and what you can expect\u2026', 'PDF, 38 pages, 412 paragraphs', 12, 0, '9 December'],
+  ['Packaging returns policy', 'Clean pallets and crates are credited when they reach the depot within\u2026', 'Pasted text, 17 paragraphs', 2, 0, '12 November']
+].map((r, i) => ({ id: i + 1, name: r[0], opening: r[1], kind: r[2], asked: r[3], rows: r[4], opened: r[5] }));
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { rows: ROWS, query: '', how: 'paste', name: '', text: '', pdf: 'idle', page: 0, open: '', instant: 'no', toast: false, toastText: 'Document removed' };
+    this.next = 100;
+  }
+  componentWillUnmount() { clearInterval(this.tick); clearTimeout(this.tt); }
+  say(text, undo) { clearTimeout(this.tt); this.undoFn = undo; this.setState({ toast: true, toastText: text }); this.tt = setTimeout(() => this.setState({ toast: false }), 8000); }
+  add(row) {
+    const id = this.next++;
+    this.setState((s) => ({ rows: [{ id, asked: 0, rows: 0, opened: 'Just now', ...row }, ...s.rows], query: '' }));
+    this.say(row.name + ' added', () => this.setState((s) => ({ rows: s.rows.filter((r) => r.id !== id) })));
+  }
+  read() {
+    clearInterval(this.tick);
+    this.setState({ pdf: 'reading', page: 1 });
+    this.tick = setInterval(() => {
+      if (this.state.page < 12) { this.setState({ page: this.state.page + 1 }); return; }
+      clearInterval(this.tick);
+      if (this.props.pdf === 'scanned') { this.setState({ pdf: 'scanned' }); return; }
+      this.setState({ pdf: 'idle' });
+      this.add({ name: 'Oven servicing quote', opening: 'Thank you for asking us to quote for the yearly service of two deck ovens\u2026', kind: 'PDF, 12 pages, 73 paragraphs' });
+    }, 160);
+  }
+  renderVals() {
+    const s = this.state, q = s.query.trim().toLowerCase();
+    const rows = s.rows.filter((r) => !q || (r.name + ' ' + r.opening).toLowerCase().includes(q)).map((r) => ({ ...r, extractLabel: 'Extract from ' + r.name, removeLabel: 'Remove ' + r.name, when: r.opened.toLowerCase().replace(/december|november/, (x) => x.charAt(0).toUpperCase() + x.slice(1)), marked: r.id === 1, askWord: r.asked === 1 ? 'question' : 'questions', rowWord: r.rows === 1 ? 'row' : 'rows', tilt: [-1.8, 1.4, -0.8, 2, -1.4][r.id % 5] + 'deg', lines: [58, 96, 90, 97, 84, 92, 88].map((w, i) => ({ w: (i ? w - ((r.id * (i + 3) * 7) % 26) : w) + '%', bg: i === 0 ? '#0A0F3D' : r.asked && i === 1 + (r.id % 2) ? '#FF7138' : '#B4CBFF' })),
+      remove: () => { const keep = s.rows; this.setState({ rows: keep.filter((x) => x.id !== r.id) }); this.say(r.name + ' removed', () => this.setState({ rows: keep })); } }));
+    const body = s.text.trim(), paste = s.how === 'paste', paras = body ? body.split(/\n\s*\n/).length : 0;
+    return {
+      ...topbar(this, 31), lead: rows.slice(0, 1), rest: rows.slice(1), hasRows: rows.length > 0, noMatch: rows.length === 0, count: q ? rows.length + ' of ' + s.rows.length + ' match' : s.rows.length + (s.rows.length === 1 ? ' document' : ' documents'),
+      query: s.query, onQuery: (ev) => this.setState({ query: ev.target.value }), clearQuery: () => this.setState({ query: '' }),
+      isPaste: paste, isPdf: !paste, setPaste: () => { clearInterval(this.tick); this.setState({ how: 'paste', pdf: 'idle' }); }, setPdf: () => this.setState({ how: 'pdf' }),
+      pasteBg: paste ? '#FFFFFF' : 'transparent', pasteInk: paste ? '#0A0F3D' : '#FFFFFF', pdfBg: paste ? 'transparent' : '#FFFFFF', pdfInk: paste ? '#FFFFFF' : '#0A0F3D',
+      name: s.name, onName: (ev) => this.setState({ name: ev.target.value }), text: s.text, onText: (ev) => this.setState({ text: ev.target.value }),
+      textFacts: s.text.length.toLocaleString('en-US') + ' of 500,000 characters, about ' + Math.ceil(s.text.length / 4).toLocaleString('en-US') + ' tokens',
+      noText: !body, addBg: body ? '#1427EB' : '#1D2560', addInk: body ? '#FFFFFF' : '#B4CBFF',
+      addPasted: (ev) => { ev.preventDefault(); if (!body) return; const first = body.split('\n')[0].slice(0, 60); this.add({ name: s.name.trim() || first, opening: body.replace(/\s+/g, ' ').slice(0, 64) + '\u2026', kind: 'Pasted text, ' + paras + (paras === 1 ? ' paragraph' : ' paragraphs') }); this.setState({ name: '', text: '' }); },
+      pdfText: s.pdf !== 'scanned', pdfIdle: s.pdf === 'idle', pdfReading: s.pdf === 'reading', pdfScanned: s.pdf === 'scanned', page: s.page, choosePdf: () => this.read(), stopPdf: () => { clearInterval(this.tick); this.setState({ pdf: 'idle' }); },
+      toastOpen: s.toast ? 'yes' : 'no', toastText: s.toastText, undo: () => { if (this.undoFn) this.undoFn(); this.undoFn = null; this.setState({ toast: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

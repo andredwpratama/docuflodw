@@ -1,0 +1,565 @@
+{
+  "note": "AI values as the prototype holds them (the wrong $1,810 is planted), with the status it shows. Paragraph text is in document.json.",
+  "cases": [
+    {
+      "mode": "item",
+      "row": "F-01",
+      "field": "Unit",
+      "type": "Text",
+      "value": "F-01",
+      "paragraph": 20,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-01",
+      "field": "Type",
+      "type": "Text",
+      "value": "walk-in freezer",
+      "paragraph": 20,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-01",
+      "field": "Location",
+      "type": "Text",
+      "value": "loading bay",
+      "paragraph": 20,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-01",
+      "field": "Alarm",
+      "type": "Text",
+      "value": "−15 °C",
+      "paragraph": 20,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-01",
+      "field": "Serviced",
+      "type": "Text",
+      "value": "every 3 months",
+      "paragraph": 20,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-01",
+      "field": "First visit",
+      "type": "Date",
+      "value": "8 February 2027",
+      "paragraph": 20,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-01",
+      "field": "Annual fee",
+      "type": "Money",
+      "value": "$1,940",
+      "paragraph": 20,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-02",
+      "field": "Unit",
+      "type": "Text",
+      "value": "F-02",
+      "paragraph": 21,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-02",
+      "field": "Type",
+      "type": "Text",
+      "value": "walk-in freezer",
+      "paragraph": 21,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-02",
+      "field": "Location",
+      "type": "Text",
+      "value": "main store",
+      "paragraph": 21,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-02",
+      "field": "Alarm",
+      "type": "Text",
+      "value": "−15 °C",
+      "paragraph": 21,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-02",
+      "field": "Serviced",
+      "type": "Text",
+      "value": "every 3 months",
+      "paragraph": 21,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-02",
+      "field": "First visit",
+      "type": "Date",
+      "value": "8 February 2027",
+      "paragraph": 21,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "F-02",
+      "field": "Annual fee",
+      "type": "Money",
+      "value": "$1,940",
+      "paragraph": 21,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-01",
+      "field": "Unit",
+      "type": "Text",
+      "value": "C-01",
+      "paragraph": 22,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-01",
+      "field": "Type",
+      "type": "Text",
+      "value": "walk-in chiller",
+      "paragraph": 22,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-01",
+      "field": "Location",
+      "type": "Text",
+      "value": "main store",
+      "paragraph": 22,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-01",
+      "field": "Alarm",
+      "type": "Text",
+      "value": "7 °C",
+      "paragraph": 22,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-01",
+      "field": "Serviced",
+      "type": "Text",
+      "value": "every 6 months",
+      "paragraph": 22,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-01",
+      "field": "First visit",
+      "type": "Date",
+      "value": "15 February 2027",
+      "paragraph": 22,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-01",
+      "field": "Annual fee",
+      "type": "Money",
+      "value": "$1,180",
+      "paragraph": 22,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-02",
+      "field": "Unit",
+      "type": "Text",
+      "value": "C-02",
+      "paragraph": 23,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-02",
+      "field": "Type",
+      "type": "Text",
+      "value": "walk-in chiller",
+      "paragraph": 23,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-02",
+      "field": "Location",
+      "type": "Text",
+      "value": "dispatch",
+      "paragraph": 23,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-02",
+      "field": "Alarm",
+      "type": "Text",
+      "value": "7 °C",
+      "paragraph": 23,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-02",
+      "field": "Serviced",
+      "type": "Text",
+      "value": "every 6 months",
+      "paragraph": 23,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-02",
+      "field": "First visit",
+      "type": "Date",
+      "value": "15 February 2027",
+      "paragraph": 23,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "C-02",
+      "field": "Annual fee",
+      "type": "Money",
+      "value": "$1,810",
+      "paragraph": 23,
+      "status": "differs",
+      "suggestion": "$1,180"
+    },
+    {
+      "mode": "item",
+      "row": "B-01",
+      "field": "Unit",
+      "type": "Text",
+      "value": "B-01",
+      "paragraph": 24,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "B-01",
+      "field": "Type",
+      "type": "Text",
+      "value": "blast chiller",
+      "paragraph": 24,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "B-01",
+      "field": "Location",
+      "type": "Text",
+      "value": "bakery floor",
+      "paragraph": 24,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "B-01",
+      "field": "Alarm",
+      "type": "Text",
+      "value": "5 °C",
+      "paragraph": 24,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "B-01",
+      "field": "Serviced",
+      "type": "Text",
+      "value": "every 4 months",
+      "paragraph": 24,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "B-01",
+      "field": "First visit",
+      "type": "Date",
+      "value": "22 February 2027",
+      "paragraph": 24,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "B-01",
+      "field": "Annual fee",
+      "type": "Money",
+      "value": "$1,460",
+      "paragraph": 24,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "D-01",
+      "field": "Unit",
+      "type": "Text",
+      "value": "D-01",
+      "paragraph": 25,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "D-01",
+      "field": "Type",
+      "type": "Text",
+      "value": "display chiller",
+      "paragraph": 25,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "D-01",
+      "field": "Location",
+      "type": "Text",
+      "value": "shop counter",
+      "paragraph": 25,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "D-01",
+      "field": "Alarm",
+      "type": "Text",
+      "value": "7 °C",
+      "paragraph": 25,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "D-01",
+      "field": "Serviced",
+      "type": "Text",
+      "value": "every 12 months",
+      "paragraph": 25,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "D-01",
+      "field": "First visit",
+      "type": "Date",
+      "value": "",
+      "paragraph": 25,
+      "status": "none",
+      "suggestion": ""
+    },
+    {
+      "mode": "item",
+      "row": "D-01",
+      "field": "Annual fee",
+      "type": "Money",
+      "value": "$640",
+      "paragraph": 25,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "document",
+      "row": "doc",
+      "field": "Contractor",
+      "type": "Text",
+      "value": "Northmoor Refrigeration Services",
+      "paragraph": 1,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "document",
+      "row": "doc",
+      "field": "Customer",
+      "type": "Text",
+      "value": "Pell Street Bakery Supplies",
+      "paragraph": 1,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "document",
+      "row": "doc",
+      "field": "Start date",
+      "type": "Date",
+      "value": "1 February 2027",
+      "paragraph": 2,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "document",
+      "row": "doc",
+      "field": "Length",
+      "type": "Text",
+      "value": "24 months",
+      "paragraph": 2,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "document",
+      "row": "doc",
+      "field": "Notice",
+      "type": "Text",
+      "value": "90 days",
+      "paragraph": 17,
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "mode": "document",
+      "row": "doc",
+      "field": "Annual fee",
+      "type": "Money",
+      "value": "$8,340",
+      "paragraph": 10,
+      "status": "ok",
+      "suggestion": ""
+    }
+  ],
+  "edgeNote": "Edge cases for the full rule in docs/rules.md. The prototype has no checking code, so these were computed with a small reference implementation of that rule, which also reproduces all cases above.",
+  "edgeCases": [
+    {
+      "value": "$1,94",
+      "paragraph": 20,
+      "type": "Money",
+      "status": "differs",
+      "suggestion": "$1,940"
+    },
+    {
+      "value": "1,940",
+      "paragraph": 20,
+      "type": "Money",
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "value": "-15 °C",
+      "paragraph": 20,
+      "type": "Text",
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "value": "15 °C",
+      "paragraph": 20,
+      "type": "Text",
+      "status": "differs",
+      "suggestion": ""
+    },
+    {
+      "value": "Walk-in  Freezer",
+      "paragraph": 20,
+      "type": "Text",
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "value": "8 February",
+      "paragraph": 20,
+      "type": "Text",
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "value": "9 February 2027",
+      "paragraph": 20,
+      "type": "Date",
+      "status": "differs",
+      "suggestion": "8 February 2027"
+    },
+    {
+      "value": "$100",
+      "paragraph": 8,
+      "type": "Money",
+      "status": "differs",
+      "suggestion": ""
+    },
+    {
+      "value": "01",
+      "paragraph": 20,
+      "type": "Text",
+      "status": "ok",
+      "suggestion": ""
+    },
+    {
+      "value": "F-1",
+      "paragraph": 20,
+      "type": "Text",
+      "status": "differs",
+      "suggestion": ""
+    },
+    {
+      "value": "  ",
+      "paragraph": 25,
+      "type": "Date",
+      "status": "none",
+      "suggestion": ""
+    }
+  ]
+}
