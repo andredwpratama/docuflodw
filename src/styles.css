@@ -1,0 +1,274 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/special-gothic/wght.css';
+@import '@fontsource/special-gothic-expanded-one/400.css';
+@import '@fontsource-variable/literata/opsz.css';
+
+/* Values from DESIGN.md. */
+@theme {
+  --color-cobalt: #1427eb;
+  --color-cobalt-deep: #0e1bb0;
+  --color-ink: #0a0f3d;
+  --color-ice: #dce7ff;
+  --color-ice-strong: #b4cbff;
+  --color-sheet: #ffffff;
+  --color-hot: #ff7138;
+  --color-hot-soft: #ffd0bc;
+  --color-ink-soft: #4a5280;
+  --color-edge: #6d78b5;
+  --color-sky: #6e8bff;
+  --color-sky-light: #8faeff;
+  --color-well-ink: #1d2560;
+  --color-spent: #2a3480;
+  --color-rule-deep: #3d50f5;
+
+  --font-display: 'Special Gothic Expanded One', 'Arial Black', sans-serif;
+  --font-ui: 'Special Gothic Variable', 'Special Gothic', 'Segoe UI', system-ui, sans-serif;
+  --font-doc: 'Literata Variable', Literata, Georgia, 'Times New Roman', serif;
+  --default-font-family: var(--font-ui);
+
+  --shadow-sheet: 0 18px 60px rgba(10, 15, 61, 0.45);
+  --shadow-sheet-extract: 0 16px 40px rgba(10, 15, 61, 0.4);
+  --shadow-folder: 0 10px 34px rgba(10, 15, 61, 0.3);
+  --shadow-folder-small: 0 6px 18px rgba(10, 15, 61, 0.22);
+  --shadow-composer: 0 18px 50px rgba(10, 15, 61, 0.35);
+  --shadow-toast: 0 18px 50px rgba(10, 15, 61, 0.45);
+  --shadow-popover: 0 24px 60px rgba(10, 15, 61, 0.35);
+  --shadow-rise-table: 0 -10px 40px rgba(10, 15, 61, 0.3);
+  --shadow-rise-composer: 0 -10px 34px rgba(10, 15, 61, 0.35);
+  --shadow-add: 0 16px 40px rgba(0, 0, 0, 0.4);
+
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-ribbon: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* shadcn/ui names, mapped as DESIGN.md says. */
+:root {
+  --background: var(--color-cobalt);
+  --foreground: var(--color-ink);
+  --card: var(--color-sheet);
+  --popover: var(--color-sheet);
+  --primary: var(--color-cobalt);
+  --primary-foreground: #ffffff;
+  --muted: var(--color-ice);
+  --muted-foreground: var(--color-ink-soft);
+  --accent: var(--color-ice);
+  --destructive: var(--color-hot-soft);
+  --border: var(--color-ice-strong);
+  --input: var(--color-edge);
+  --ring: var(--color-cobalt);
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  body {
+    background: var(--color-cobalt);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+  ::selection {
+    background: var(--color-hot);
+    color: var(--color-ink);
+  }
+  ::placeholder {
+    color: var(--color-ink-soft);
+    opacity: 1;
+  }
+  input,
+  textarea {
+    caret-color: var(--color-cobalt);
+  }
+  button,
+  select,
+  label:has(input) {
+    cursor: pointer;
+  }
+  :disabled,
+  label:has(input:disabled) {
+    cursor: not-allowed;
+  }
+  /* A light surface inside a blue one wins, because the nearest marked ancestor sets the colour. */
+  :root,
+  .on-light {
+    --focus: var(--color-ink);
+  }
+  .on-blue {
+    --focus: #ffffff;
+  }
+  .on-sheet {
+    --focus: var(--color-cobalt);
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  input[type='radio'],
+  input[type='checkbox'] {
+    accent-color: var(--color-cobalt);
+  }
+}
+
+@layer components {
+  .press {
+    transition:
+      transform 140ms var(--ease-out-quint),
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+  .press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .pop[data-state='open'] {
+    animation: pop-in 160ms var(--ease-out-quint);
+  }
+  .pop[data-state='closed'] {
+    animation: pop-out 100ms ease forwards;
+  }
+  .pop[data-instant='yes'] {
+    animation: none;
+  }
+
+  .toast {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100%);
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease,
+      visibility 0s 200ms;
+  }
+  .toast[data-open='yes'] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 400ms ease,
+      transform 400ms ease,
+      visibility 0s;
+  }
+
+  /* Ask on a phone keeps its question form at the bottom: stay above it. */
+  @media (max-width: 767px) {
+    body:has([data-phone-composer]) .toast {
+      bottom: 164px;
+    }
+  }
+
+  .enter {
+    animation: enter 200ms var(--ease-out-quint);
+  }
+  .flow {
+    animation: flow 280ms var(--ease-ribbon);
+  }
+  .spin {
+    animation: spin 700ms linear infinite;
+  }
+  .lift {
+    transition: transform 180ms var(--ease-out-quint);
+  }
+  .slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ice-strong) transparent;
+  }
+}
+
+/* Unlayered, so a hover fill beats the resting fill set by a utility. */
+@media (hover: hover) and (pointer: fine) {
+  .h-to-ice:hover:not(:disabled) {
+    background-color: var(--color-ice);
+  }
+  .h-to-deep:hover:not(:disabled) {
+    background-color: var(--color-cobalt-deep);
+  }
+  .h-to-ink:hover:not(:disabled) {
+    background-color: var(--color-ink);
+    color: #ffffff;
+  }
+  .folder:hover .lift {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes flow {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press,
+  .toast,
+  .toast[data-open='yes'] {
+    transition-property: opacity, background-color, color, visibility;
+  }
+  .press:active:not(:disabled),
+  .toast,
+  .folder:hover .lift {
+    transform: none;
+  }
+  .lift {
+    transition: none;
+  }
+  .spin {
+    animation: none;
+  }
+  .enter,
+  .flow,
+  .pop[data-state='open'] {
+    animation: fade 160ms ease;
+  }
+  .pop[data-state='closed'] {
+    animation: fade-out 100ms ease forwards;
+  }
+}
