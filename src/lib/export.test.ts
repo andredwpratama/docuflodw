@@ -17,6 +17,7 @@ const rows = rowsFromReply(
   paragraphs,
   null,
   () => `r${++n}`,
+  'item',
 )
 
 const make = (...texts: string[]): [ExtractRow[], ExtractField[]] => {
