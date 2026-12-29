@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 110,
+  "ignorePatterns": ["docs/**", "*.md", "migrations/**", "worker-configuration.d.ts", "package-lock.json"]
+}

@@ -1,0 +1,7 @@
+# Copy to .dev.vars, which git ignores. Live values go in Worker secrets.
+BETTER_AUTH_URL=http://localhost:5182
+BETTER_AUTH_SECRET=replace-with-32-random-characters-or-more
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
