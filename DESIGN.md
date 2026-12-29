@@ -90,6 +90,8 @@ Layout at 1440:
 
 At 1080px and below panes stack, ribbons hide and wide tables scroll in their own box. Sign in drops the drawing at 900px. The phone artboard shows the intended phone version of Ask.
 
+Under 768px the top bar of Library and Extract has two lines: logo, balance (number over label, no bars) and Account, then the navigation at full width. In Extract the fields fold behind "Change the fields" once there are rows.
+
 ## Radius
 
 | Value | Use |
@@ -113,25 +115,26 @@ At 1080px and below panes stack, ribbons hide and wide tables scroll in their ow
 - **Cited passage**: the whole paragraph is a full-width band, hot when focused and hot-soft otherwise. Cited sentences are also underlined 2px and the number turns bold.
 - **Source tab**: 56px square in the display face, same colour as its band. Phone: 52 by 48px, standing on the ribbon.
 - **Ribbon**: a filled SVG shape from the band to its tab with S-curves. The focused one is on top. It follows scrolling and is clamped to the visible sheet. Decorative: hidden from assistive technology and never blocks clicks. Phone: from the tab down to the passage.
-- **Document map**: 26 bars, width by paragraph length. Cited 28px high in hot or hot-soft, being read 20px in hot-soft, others 12px in sky-light. An image with a text label.
+- **Document map**: one bar per paragraph (26 in the sample), width by paragraph length. A long document shares 64 bars. Cited 28px high in hot or hot-soft, being read 20px in hot-soft, others 12px in sky-light. An image with a text label.
 - **Earlier questions**: cobalt-deep tiles with the short answer in display type.
 - **Folder**: back, paper, front. The latest is cobalt, 2 by 2, with real text and big counts. Others are ice-strong; their paper shows an orange line only if questions were asked.
 - **Value block**: joined to the passage by a ribbon. Hot when it needs a look, ice-strong when confirmed. The matching words in the passage are white on ink.
-- **Value dots**: one per value. Good: sky-light square. Selected: white. To check: hot circle.
+- **Value dots**: one per value, smaller and grouped when there are many. Good: sky-light square. Selected: white. To check: hot circle.
 - **Table**: white, 53px cell buttons, 1px ice-strong rules. To check: hot-soft and bold. Selected: 3px cobalt border.
 - **Popover**: white, 18px. Closes on Escape and when focus leaves.
-- **Toast**: ink. With Undo 8 seconds, otherwise 4.
+- **Toast**: ink. With Undo 8 seconds, otherwise 4. On a phone it sits above the question form of Ask.
 
 ## States
 
 | Where | State | Rule |
 | --- | --- | --- |
-| Ask | Empty | "What do you need to know?" and three example questions |
+| Ask | Empty | "What do you need to know?" and three example questions made from this document. The field says "Type your question" |
 | Ask | Working | "Reading 4 paragraphs", spinner, the bars being read rise in the map |
 | Ask | Not in document | "Not in here", what was tried, closest passages, Try Deep analysis after a Fast scan |
 | Ask | AI used up | Balance 0 and "AI back at 07:00"; Deep analysis disabled, Fast scan selected |
 | Ask | AI fails | hot-soft panel "The AI went quiet": question saved, nothing used up, Try again or Use Fast scan |
-| Ask | Text edited | Earlier answers say so, lose their sources and offer Ask again |
+| Ask | AI fails with none left | The same panel, titled "AI is back at 07:00", with Use Fast scan only |
+| Ask | Text edited | Earlier answers say so, lose their sources and offer Ask again. The editor warns "Earlier answers will lose their sources" |
 | Ask | Removed | "Removed", Restore document, Go to library |
 | Library | First visit | "An empty shelf" with a drawn folder, Paste text and Upload PDF |
 | Library | Loading | "Getting your folders" with blank folders |
@@ -142,6 +145,11 @@ At 1080px and below panes stack, ribbons hide and wide tables scroll in their ow
 | Extract | Before a run, running | A drawing of passages becoming rows; the same drawing with a spinner and "Reading" |
 | Extract | Results | Next value to check on stage, count of good values, filter for rows to check |
 | Extract | Value found | "Found word for word in paragraph 20." and Next to check |
+| Extract | Run fails | The "went quiet" panel of Ask. A table that was there stays |
+| Extract | No rows | Says that nothing was found and what to change |
+| Extract | Text changed | Note under the button; the stage shows no passage until the next run |
+| Extract | Not saved | Toast "Your changes are not saved. Trying again soon." |
+| Ask, Extract | Loading | "Getting the text" with a spinner |
 | Extract | Fields changed | Note under the button; a new column says Extract again |
 
 Hover: light controls go to ice, controls on cobalt to cobalt-deep or ink. A folder's paper lifts 10px. Focus: 3px outline, 2px offset; white on cobalt, deep and ink, cobalt on light surfaces.

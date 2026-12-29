@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         role="status"
         data-open={open ? 'yes' : 'no'}
-        className="toast on-blue fixed bottom-7 left-14 z-30 flex min-h-15 items-center justify-between gap-5 rounded-[18px] bg-ink py-2 pr-2 pl-6 text-white shadow-toast max-md:right-4 max-md:left-4 max-md:pl-5"
+        className="toast on-blue fixed left-14 z-30 flex min-h-15 items-center justify-between gap-5 rounded-[18px] bg-ink py-2 pr-2 pl-6 text-white shadow-toast max-md:right-4 max-md:left-4 max-md:pl-5"
       >
         <span className={undo ? undefined : 'pr-4'}>{text}</span>
         {undo && (

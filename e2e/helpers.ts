@@ -9,8 +9,6 @@ async function dev<T>(page: Page, path: string, data: unknown): Promise<T> {
 
 /** A new person each time, so tests never share documents. `used` answers are already spent today. */
 export async function signIn(page: Page, used = 9) {
-  await dev(page, 'ai', { mode: 'ok' })
-  await dev(page, 'reset-ai', {})
   return dev<{ userId: string }>(page, 'session', { used, provider: 'google' })
 }
 

@@ -18,20 +18,20 @@ export function TopBar({ tone, page }: { tone: Tone; page?: Page }) {
   return (
     <header
       className={cn(
-        'relative z-10 flex min-h-20 shrink-0 flex-wrap items-center justify-between gap-x-6 pr-12 pl-14',
+        'relative z-10 flex min-h-20 shrink-0 flex-wrap items-center justify-between gap-x-6 pr-12 pl-14 max-[1081px]:gap-x-3',
         'max-md:gap-y-2 max-md:px-5 max-md:py-3',
         tone === 'cobalt' ? 'on-blue text-white' : 'on-sheet text-ink',
       )}
     >
       <Link
         to="/library"
-        className="flex min-h-11 flex-[1_1_300px] items-center gap-3 text-[22px] font-bold no-underline max-md:flex-1 max-md:text-lg"
+        className="flex min-h-11 flex-[1_1_300px] items-center gap-3 text-[22px] font-bold no-underline max-[1081px]:flex-auto max-md:text-lg"
       >
         <LogoMark />
         DocuFlow
       </Link>
       <Tabs tone={tone} page={page} />
-      <div className="flex flex-[1_1_300px] items-center justify-end gap-2 max-md:flex-none max-md:gap-0">
+      <div className="flex flex-[1_1_300px] items-center justify-end gap-2 max-[1081px]:flex-none max-[1081px]:gap-0">
         {me && <Quota balance={me.balance} hover={hover} />}
         <Account provider={me?.provider} hover={hover} />
       </div>
@@ -46,7 +46,7 @@ function Tabs({ tone, page }: { tone: Tone; page?: Page }) {
   const target = documentId ?? documents?.[0]?.id
   const link = (current: boolean) =>
     cn(
-      'flex min-h-11 items-center justify-center rounded-xl px-5.5 no-underline max-md:flex-1 max-md:px-2',
+      'flex min-h-11 items-center justify-center rounded-xl px-5.5 no-underline max-[1081px]:px-3.5 max-md:flex-1 max-md:px-2',
       !current && 'press',
       current && (tone === 'cobalt' ? 'bg-white font-bold text-ink' : 'bg-cobalt font-bold text-white'),
     )
@@ -99,22 +99,25 @@ function Quota({ balance, hover }: { balance: Balance; hover: string }) {
   const lit = litBars(left, allowance)
   return (
     <Popover
+      label="Free AI answers"
       origin="70% 0"
       className="w-80 max-w-[calc(100vw-32px)] p-6"
       trigger={
         <button
           type="button"
-          aria-label={
-            left === 0 ? `No free AI answers left. AI back at ${back}` : `${left} free AI answers left today`
-          }
-          className={cn('press flex min-h-12 items-center gap-3 rounded-xl px-3', hover)}
+          className={cn(
+            'press flex min-h-12 items-center gap-3 rounded-xl px-3',
+            'max-md:flex-col max-md:items-end max-md:justify-center max-md:gap-1 max-md:px-2',
+            hover,
+          )}
         >
-          <span className="font-display text-2xl">{left}</span>
+          <span className="font-display text-2xl max-md:leading-none">{left}</span>
           <span className="flex flex-col items-start gap-[5px]">
-            <span className="text-[13px] leading-none">
+            <span className="text-[13px] leading-none max-md:text-xs max-md:leading-none">
               {left === 0 ? `AI back at ${back}` : 'AI answers left'}
+              <span className="sr-only">{left === 0 ? ', none left today' : ' today'}</span>
             </span>
-            <span aria-hidden="true" className="flex gap-0.5">
+            <span aria-hidden="true" className="flex gap-0.5 max-md:hidden">
               {Array.from({ length: 20 }, (_, bar) => (
                 <span
                   key={bar}
@@ -150,6 +153,7 @@ function Account({ provider, hover }: { provider?: 'google' | 'github'; hover: s
   const item = 'h-to-ice flex min-h-11 w-full items-center rounded-[10px] px-3 text-left no-underline'
   return (
     <Popover
+      label="Account"
       origin="85% 0"
       className="flex w-[230px] flex-col p-2.5"
       trigger={

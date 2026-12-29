@@ -2,8 +2,9 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: './e2e',
-  workers: 1,
-  fullyParallel: false,
+  // More would slow the laptop down more than it saves.
+  workers: 2,
+  fullyParallel: true,
   timeout: 30_000,
   reporter: [['list']],
   use: {

@@ -10,13 +10,14 @@ const button = cva(
     variants: {
       tone: {
         primary: 'h-to-ink bg-cobalt font-bold text-white disabled:bg-ice disabled:text-ink-soft',
-        white: 'h-to-ink bg-white font-bold text-ink',
+        white: 'h-to-ink bg-white font-bold text-ink disabled:bg-ice disabled:text-ink-soft',
         deep: 'h-to-ink bg-cobalt-deep text-white',
-        ink: 'bg-ink font-bold text-white',
+        ink: 'bg-ink font-bold text-white disabled:bg-ice disabled:text-ink-soft',
         /** Cobalt on the ink Add panel. */
         add: 'h-to-deep bg-cobalt font-bold text-white disabled:bg-well-ink disabled:text-ice-strong',
         outlineWhite: 'border-2 border-white font-semibold text-white',
-        outlineInk: 'border-2 border-ink font-bold text-ink',
+        outlineInk:
+          'border-2 border-ink font-bold text-ink disabled:border-ice disabled:bg-ice disabled:text-ink-soft',
         quiet: 'h-to-ice font-semibold text-cobalt',
         quietOnBlue: 'h-to-deep font-semibold text-white',
       },

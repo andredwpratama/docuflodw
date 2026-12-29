@@ -37,7 +37,7 @@ test('the account menu closes on Escape and signs out', async ({ page }) => {
 test('the balance shows 31 answers, 16 lit bars and the local reset time', async ({ page }) => {
   await signIn(page, 9)
   await page.goto('/library')
-  const quota = page.getByRole('button', { name: '31 free AI answers left today' })
+  const quota = page.getByRole('button', { name: '31 AI answers left today' })
   await expect(quota.locator('[aria-hidden] > span:not(.opacity-30)')).toHaveCount(16)
   await quota.click()
   await expect(page.getByText('Free AI answers, back at 07:00')).toBeVisible()

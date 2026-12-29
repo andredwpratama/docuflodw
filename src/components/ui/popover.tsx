@@ -8,6 +8,8 @@ import { cn } from '../cn'
  */
 export function Popover(props: {
   trigger: ReactNode
+  /** What a screen reader calls the panel. */
+  label: string
   className?: string
   /** Where it grows from, near its trigger. */
   origin: string
@@ -23,6 +25,7 @@ export function Popover(props: {
       </Radix.Trigger>
       <Radix.Content
         align="end"
+        aria-label={props.label}
         sideOffset={8}
         collisionPadding={16}
         data-instant={instant ? 'yes' : 'no'}

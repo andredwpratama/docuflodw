@@ -1,10 +1,10 @@
 # DocuFlow build handoff
 
-Written 25 December 2026 by the design session, which is now closed.
+Written 25 December 2026 by the design session. Sections 1, 8 and 10 updated 29 December 2026, after the build.
 
 ## 1. Where things stand
 
-DocuFlow stores the text of a document and does two things with it: **Ask** answers questions and points at the paragraph that says so, and **Extract** pulls chosen fields into rows, checking every value against the text. The design is finished. No application code exists.
+DocuFlow stores the text of a document and does two things with it: **Ask** answers questions and points at the paragraph that says so, and **Extract** pulls chosen fields into rows, checking every value against the text. The app is built and runs locally with a stubbed AI. It has not been deployed. What is unproven is in section 10, what is needed to launch in section 11.
 
 ## 2. What to read, in this order
 
@@ -129,6 +129,13 @@ An answer is stale when its `text_version` is behind the document's. Do the same
 
 ## 8. Build order
 
+Built, with tests: every step. Parts of "Done when" that need a real account are still open:
+
+- Step 4: Google and GitHub sign-in when deployed, and CPU time in Workers logs.
+- Step 5: CPU time of saving 500,000 characters.
+- Step 7: neurons of 20 real questions, and the cost of Extract.
+- Step 8: opening the CSV in a real spreadsheet. Its bytes are tested.
+
 | Step | Done when |
 | --- | --- |
 | 1. Scaffold: Vite, Hono Worker, D1, Vitest, Playwright, oxlint, oxfmt | `npx oxlint --deny-warnings` passes, and `/api/health` and the start page answer from one local Worker |
@@ -169,14 +176,12 @@ Git lists `README.md` as deleted here. That is intended. No old extract app exis
 ## 10. Not checked yet
 
 - No real AI call was ever made: prompt, model quality, JSON reliability and neuron cost are untested.
-- No real PDF was read. Paragraph and heading detection, columns, tables, headers and footers are open. No design for a damaged or password-protected PDF: use the "Only pictures inside" layout with its own text.
+- Only small generated PDFs were read. Columns, tables, headers and footers of real ones are open.
 - CPU time of Better Auth, and of saving a very long document, on the free plan.
-- Looks in Safari and Firefox, on a real phone, with a screen reader, with reduced motion, at 200% zoom.
-- Phone versions of Library, Extract and Sign in were not drawn. The prototype only stacks their panes; Extract needs the most care.
-- Very long documents: hundreds of paragraphs, thousands of map bars, hundreds of rows.
-- No design for: a failed save, a lost connection, an ended session, a failed Extract run, zero rows found, a name typed too long, deleting the account. Follow "The AI went quiet" for failures.
-- Ask and Extract in the top bar when no document is open. Default: the last opened document; with an empty library, disabled.
-- One text on the canvas is wrong. The editor says "Earlier answers keep pointing at the old text." Use "Earlier answers will lose their sources."
+- Looks in Safari and Firefox, on a real phone, with a screen reader, at 200% zoom. The automated accessibility scan is clean in Chromium at 1440, 900 and 390px.
+- Phone versions of Library, Extract and Sign in were not drawn. What was built is in `DESIGN.md` and has not been approved.
+- Speed with hundreds of paragraphs or hundreds of rows.
+- Deleting the account does not exist.
 - Word lists, dollar amounts, "8 February 2027" dates and °C fit the sample. Other currencies and date styles need more patterns and tests.
 
 ## 11. What only Andre can provide

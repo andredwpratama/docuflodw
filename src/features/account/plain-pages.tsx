@@ -66,7 +66,7 @@ export function Privacy() {
       <h2>What is saved</h2>
       <ul>
         <li>From Google or GitHub: your name, email address, picture address and account number.</li>
-        <li>For each sign-in: when it started and ends, and the kind of browser.</li>
+        <li>For each sign-in: when it started and when it ends. Not your address or browser.</li>
         <li>
           The text of the documents you add, their names, your questions, the answers and the extracted rows.
         </li>

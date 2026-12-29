@@ -1,4 +1,4 @@
-Building the app? Start with HANDOFF.md.
+Working on the app? HANDOFF.md says what is built, what is unproven and what is still needed to launch.
 
 # DocuFlow
 
@@ -7,7 +7,7 @@ A document intelligence platform: two tools on one stored document.
 - **Ask**: questions answered only from the document's text, each answer pointing at the paragraphs it came from.
 - **Extract**: chosen fields pulled into rows, each value linked to its paragraph, then exported.
 
-Status: designed, not built. The old chat app covered only part of Ask. Extract is new.
+Status: built and tested locally, not deployed. No real AI call, sign-in provider or Cloudflare account has been used yet.
 
 ## Stack
 
@@ -28,12 +28,23 @@ Status: designed, not built. The old chat app covered only part of Ask. Extract 
 
 ## Folder conventions
 
-Nothing but documentation exists yet. Proposed layout for the build:
-
-- `src/` SPA: `src/components/ui/` for shadcn/ui, `src/features/{library,ask,extract}/` for screens and their logic.
+- `src/` SPA: `src/components/ui/` for controls, `src/features/{library,ask,extract,account}/` for screens and their logic, `src/api/` for requests and queries.
 - `src/lib/` pure functions (split, rank, check, export) with tests beside them.
-- `worker/` Hono API. `migrations/` D1 migrations.
+- `worker/` Hono API, tests in `worker/test/`. `migrations/` D1 migrations.
+- `worker/dev.ts` and `worker/dev/` are the local entry: a stubbed AI, test sign-in and sample data. `worker/index.ts` is what ships and must never import them.
+- `e2e/` Playwright tests.
 - `docs/` product documentation. `docs/design/` holds the final screen sources, screenshots and test fixtures: for reading, never shipped.
+
+## Commands
+
+- `npm run db:migrate:local`, then `npm run dev`: http://localhost:5182. `/api/dev/sign-in?as=demo&to=/library` signs in without Google or GitHub.
+- `npm run typecheck`, `npm run lint`, `npm run format`, `npm test`.
+- `npm run test:e2e`: two workers and one dev server. `SHOTS=<folder>` also saves a screenshot of every state at three widths.
+
+## Traps
+
+- Text fields whose value lives in the query cache need `DraftInput`. A plain controlled input loses letters when someone types fast.
+- `line-clamp` cuts descenders when the line height is tight. Add a little bottom padding.
 
 ## Using the documentation
 
